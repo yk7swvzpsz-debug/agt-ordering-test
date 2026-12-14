@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Order received · Taquería Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap center" style="padding-top:60px">
+  <span class="pill"><span class="dot"></span><span data-t="test"></span></span>
+  <div style="width:84px;height:84px;border-radius:50%;margin:34px auto 10px;background:rgba(143,211,255,.12);border:2px solid var(--ice);display:flex;align-items:center;justify-content:center;font-size:42px;color:var(--ice)">✓</div>
+  <h1 data-t="recv"></h1>
+  <p class="sub" data-t="recvSub"></p>
+  <p class="sub" style="font-size:14px">Taquería Demo · <span data-t="pickup"></span></p>
+  <a class="btn" href="./" style="display:inline-block;text-decoration:none;margin-top:18px" data-t="again"></a>
+  <div class="foot"><span data-t="powered"></span> <span class="agt">AGT</span> Sites</div>
+</div>
+<script src="i18n.js"><\/script>
+<script>const L=AGT_lang();document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=AGT_T[L][e.dataset.t]);sessionStorage.removeItem("agt_cart");<\/script>
+</body></html>

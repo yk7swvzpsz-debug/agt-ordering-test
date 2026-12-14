@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Taquería Demo · Order online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap">
+  <div class="top"><span class="pill"><span class="dot"></span><span data-t="test"></span></span>
+  <div class="lang"><button data-l="en">EN</button><button data-l="es">ES</button></div></div>
+  <h1>Taquería Demo</h1>
+  <p class="sub" data-t="sub"></p>
+  <p class="test"><b data-t="testCard"></b></p>
+  <p class="err" id="topmsg"></p>
+  <div id="menu"><p class="sub" data-t="loading"></p></div>
+  <div class="foot"><span data-t="powered"></span> <span class="agt">AGT</span> Sites</div>
+</div>
+<div class="bar" id="bar" hidden><div class="in"><div><div class="tot" id="barTot">$0.00</div><div class="cnt" id="barCnt"></div></div><button class="btn" id="viewBtn" data-t="view"></button></div></div>
+<div class="sheet" id="sheet"><div class="panel">
+  <h2 data-t="your"></h2>
+  <div id="lines"></div>
+  <div class="line" style="border:0"><span class="n" data-t="total"></span><span class="price" id="sheetTot" style="margin:0"></span></div>
+  <label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80">
+  <label for="ph" data-t="phone"></label><input id="ph" type="tel" autocomplete="tel" maxlength="30">
+  <label for="nt" data-t="notes"></label><textarea id="nt" rows="2" maxlength="300"></textarea>
+  <div class="err" id="err"></div>
+  <button class="btn" id="payBtn" style="width:100%;margin-top:8px;font-size:18px" data-t="pay"></button>
+  <button class="btn ghost" id="closeBtn" style="width:100%;margin-top:16px" data-t="close"></button>
+</div></div>
+<script src="config.js"><\/script><script src="i18n.js"><\/script>
+<script>
+const C=window.AGT_CFG;let L=AGT_lang();let menu=[];let cart=JSON.parse(sessionStorage.getItem("agt_cart")||"{}");
+const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function T(k){return AGT_T[L][k]}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));$("#nt").placeholder=T("notesPh");document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));render()}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem("agt_lang",L);applyLang()});
+async function load(){
+  const h={apikey:C.key};
+  const r=await fetch(C.url+"/rest/v1/restaurants?select=id&slug=eq."+C.restaurant,{headers:h}).then(r=>r.json());
+  menu=await fetch(C.url+"/rest/v1/menu_items?select=id,name,name_es,description,description_es,price_cents&restaurant_id=eq."+r[0].id+"&order=sort_order",{headers:h}).then(r=>r.json());
+  for(const id in cart) if(!menu.find(m=>m.id==id)) delete cart[id];
+  render();
+}
+function nm(m){return L==="es"&&m.name_es?m.name_es:m.name}
+function ds(m){return L==="es"&&m.description_es?m.description_es:m.description}
+function setQ(id,d){cart[id]=Math.max(0,Math.min(20,(cart[id]||0)+d));if(!cart[id])delete cart[id];sessionStorage.setItem("agt_cart",JSON.stringify(cart));render()}
+function ctrl(m){const q=cart[m.id]||0;return q?'<div class="qty"><button data-m="'+m.id+'" aria-label="-">−</button><span>'+q+'</span><button data-p="'+m.id+'" aria-label="+">+</button></div>':'<button class="btn" data-p="'+m.id+'">'+T("add")+'</button>'}
+function render(){
+  if(!menu.length)return;
+  $("#menu").innerHTML=menu.map(m=>'<div class="item"><div><h3>'+esc(nm(m))+'</h3><p>'+esc(ds(m))+'</p><div class="price">'+money(m.price_cents)+'</div></div>'+ctrl(m)+'</div>').join("");
+  const lines=menu.filter(m=>cart[m.id]);const n=lines.reduce((a,m)=>a+cart[m.id],0);const tot=lines.reduce((a,m)=>a+cart[m.id]*m.price_cents,0);
+  $("#bar").hidden=!n;$("#barTot").textContent=money(tot);$("#barCnt").textContent=n+" "+(n===1?T("item"):T("items"));
+  $("#lines").innerHTML=lines.length?lines.map(m=>'<div class="line"><div><div class="n">'+esc(nm(m))+'</div><div class="cnt" style="color:var(--muted);font-size:13px">'+money(m.price_cents)+'</div></div>'+ctrl(m)+'</div>').join(""):'<p class="sub">'+T("empty")+'</p>';
+  $("#sheetTot").textContent=money(tot);
+  if(!n&&$("#sheet").classList.contains("open"))$("#sheet").classList.remove("open");
+}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p)setQ(p.dataset.p,1);if(m)setQ(m.dataset.m,-1)});
+$("#viewBtn").onclick=()=>{$("#sheet").classList.add("open");$("#err").textContent=""};
+$("#closeBtn").onclick=()=>$("#sheet").classList.remove("open");
+$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("open")};
+["nm","ph"].forEach(i=>{const v=localStorage.getItem("agt_"+i);if(v)$("#"+i).value=v});
+$("#payBtn").onclick=async()=>{
+  const name=$("#nm").value.trim(),phone=$("#ph").value.trim();
+  if(!name||phone.replace(/\D/g,"").length<7){$("#err").textContent=T("need");return}
+  localStorage.setItem("agt_nm",name);localStorage.setItem("agt_ph",phone);
+  $("#payBtn").disabled=true;$("#err").textContent="";
+  try{
+    const res=await fetch(C.url+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({restaurant:C.restaurant,lang:L,name,phone,notes:$("#nt").value.trim(),items:Object.entries(cart).map(([id,qty])=>({id:+id,qty}))})});
+    const d=await res.json();if(!res.ok||!d.url)throw new Error(d.error);location.href=d.url;
+  }catch(e){$("#err").textContent=T("fail");$("#payBtn").disabled=false}
+};
+if(new URLSearchParams(location.search).get("canceled"))$("#topmsg").textContent=AGT_T[L].canceled;
+applyLang();load().catch(()=>{$("#menu").innerHTML='<p class="err">Menu unavailable</p>'});
+window.addEventListener("pageshow",()=>{$("#payBtn").disabled=false});
+<\/script></body></html>
