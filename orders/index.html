@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css?v=20261214-1650"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261214-1700"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.6s ease-in-out infinite;cursor:pointer}
@@ -125,7 +125,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=20261214-1650"></script><script src="../i18n.js?v=20261214-1650"></script>
+<script src="../config.js?v=20261214-1700"></script><script src="../i18n.js?v=20261214-1700"></script>
 <script>
 const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
 es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
@@ -154,7 +154,11 @@ async function unlockAudio(){
 ["pointerdown","touchend","mousedown","keydown","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
 $("#soundBanner").addEventListener("click",unlockAudio);
 bannerTimer=setInterval(updateBanner,2000);
-function alertNew(){chime();if(navigator.vibrate)navigator.vibrate([200,100,200])}
+// repeat reminder: while any order is unconfirmed, one chime every 10 minutes, counted from the most recent chime
+const REPEAT_MS=(window.AGT_REPEAT_MS)||10*60*1000;let lastChimeAt=Date.now();
+function chimeAndMark(){chime();lastChimeAt=Date.now()}
+setInterval(()=>{const waiting=orders.some(o=>o.status==="new"&&!o.confirmed_at);if(waiting&&Date.now()-lastChimeAt>=REPEAT_MS){if(audioRunning())chimeAndMark()}},15000);
+function alertNew(){chimeAndMark();if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function itemName(it){return L==="es"&&it.name_es?it.name_es:it.name}
 function card(o){const unconf=o.status==="new"&&!o.confirmed_at;const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
  return '<div class="ord'+(unconf?' unconfirmed':'')+'" data-id="'+o.id+'"><div class="hd"><div><div class="who">'+esc(o.customer_name)+'</div><a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a></div><div class="tm">'+t+'<br>#'+o.id+(unconf?'<div class="tap">'+T("tap")+'</div>':'')+'</div></div>'+
@@ -240,6 +244,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1650";</script>
-<script src="../version.js?v=20261214-1650"></script>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1700";</script>
+<script src="../version.js?v=20261214-1700"></script>
 </body></html>
