@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261214-1545"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.8s ease-in-out infinite;cursor:pointer;will-change:background-color,box-shadow,transform}
-@keyframes breathe{0%,100%{background-color:var(--card);border-color:rgba(143,211,255,.35);box-shadow:0 0 0 0 rgba(143,211,255,0);transform:scale(1)}50%{background-color:#1b2a35;border-color:#8FD3FF;box-shadow:0 0 0 2px rgba(143,211,255,.35),0 0 34px 6px rgba(143,211,255,.30);transform:scale(1.008)}}
-@media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF;background-color:#1b2a35}}
+.ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.6s ease-in-out infinite;cursor:pointer}
+@keyframes breathe{0%,100%{border-color:rgba(143,211,255,.35);box-shadow:0 0 0 0 rgba(143,211,255,0)}50%{border-color:#8FD3FF;box-shadow:0 0 0 3px rgba(143,211,255,.22),0 0 26px 4px rgba(143,211,255,.28)}}
+@media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF}}
 .ord .tap{font-size:13px;color:var(--ice);margin-top:6px;opacity:.85}
 #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#8FD3FF;color:#06131c;font-weight:800;font-size:20px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:80;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -76,6 +76,16 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 .ph-empty{color:var(--muted);text-align:center;padding:40px 0;font-size:17px}
 @media (max-width:520px){.po-h{grid-template-columns:44px 1fr auto;grid-template-areas:"n nm tot" "n t st";row-gap:3px}.po-h .n{grid-area:n}.po-h .nm{grid-area:nm}.po-h .tot{grid-area:tot}.po-h .t{grid-area:t}.po-h .st{grid-area:st;justify-self:end}}
 </style>
+<style>
+#confirmDlg{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#confirmDlg.open{display:flex}
+.cdlg{width:100%;max-width:420px;border-radius:24px;padding:28px 22px 22px;text-align:center;border:1px solid rgba(143,211,255,.28);background:rgba(22,22,27,.82);-webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 24px 60px rgba(0,0,0,.55);animation:cdlgIn .18s ease-out}
+@keyframes cdlgIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.cdlg h3{margin:0 0 22px;font-size:24px;font-weight:800;letter-spacing:-.2px}
+.cdlg .acts{display:flex;gap:12px}
+.cdlg .acts .btn{flex:1;font-size:18px;padding:16px 12px;border-radius:16px}
+</style>
+<div id="confirmDlg" role="dialog" aria-modal="true" aria-labelledby="cdlgText"><div class="cdlg"><h3 id="cdlgText"></h3><div class="acts"><button class="btn ghost" id="cdlgCancel"></button><button class="btn" id="cdlgYes"></button></div></div></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap" style="padding-bottom:60px">
   <div class="top"><span class="pill"><span class="dot"></span><span data-t="test"></span></span>
@@ -111,10 +121,10 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js"></script><script src="../i18n.js"></script>
+<script src="../config.js?v=20261214-1545"></script><script src="../i18n.js?v=20261214-1545"></script>
 <script>
-const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",noAccess:"This account isn't linked to a restaurant"},
-es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",noAccess:"Esta cuenta no está ligada a un restaurante"}};
+const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
+es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
 const C=window.AGT_CFG;const sb=supabase.createClient(C.url,C.key);
 let L=AGT_lang();let orders=[];let seen=new Set();let first=true;let rid=null;let ctx=null;let soundOn=false;let chan=null;let wake=null;
 const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
@@ -141,9 +151,17 @@ async function fetchOrders(){const {data,error}=await sb.from("orders").select("
  let gotNew=false;for(const o of data){if(!seen.has(o.id)){seen.add(o.id);if(!first&&o.status==="new"){gotNew=true}}}
  first=false;orders=data;render();if(gotNew)alertNew()}
 function upsert(o){const i=orders.findIndex(x=>x.id===o.id);if(i>=0)orders[i]=o;else orders.unshift(o);orders.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));render()}
-document.addEventListener("click",async e=>{const d=e.target.closest("[data-done]"),u=e.target.closest("[data-undo]");const b=d||u;if(!b)return;b.disabled=true;
- const id=+(d?d.dataset.done:u.dataset.undo);const status=d?"done":"new";const {data,error}=await sb.from("orders").update({status}).eq("id",id).select().single();
- if(!error&&data){upsert(data);if(d)toast(T("doneToast").replace("{n}",id))}else b.disabled=false});
+async function setStatus(id,status,btn){if(btn)btn.disabled=true;const {data,error}=await sb.from("orders").update({status}).eq("id",id).select().single();
+ if(!error&&data){upsert(data);if(status==="done")toast(T("doneToast").replace("{n}",id))}else if(btn)btn.disabled=false}
+let pendingDone=null;
+function askDone(id,btn){pendingDone={id,btn};$("#cdlgText").textContent=T("confirmDone").replace("{n}",id);$("#cdlgCancel").textContent=T("cancel");$("#cdlgYes").textContent=T("yesDone");$("#confirmDlg").classList.add("open");$("#cdlgYes").focus()}
+function closeAsk(){pendingDone=null;$("#confirmDlg").classList.remove("open")}
+$("#cdlgCancel").onclick=closeAsk;
+$("#cdlgYes").onclick=()=>{const pd=pendingDone;closeAsk();if(pd)setStatus(pd.id,"done",pd.btn)};
+$("#confirmDlg").addEventListener("click",e=>{if(e.target.id==="confirmDlg")closeAsk()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pendingDone)closeAsk()});
+document.addEventListener("click",async e=>{const d=e.target.closest("[data-done]"),u=e.target.closest("[data-undo]");const b=d||u;if(!b)return;
+ const id=+(d?d.dataset.done:u.dataset.undo);if(d){askDone(id,b);return}setStatus(id,"new",b)});
 // confirm only on a deliberate tap: little movement, short press, no scrolling in between
 let tapStart=null,lastScrollAt=0;
 document.addEventListener("scroll",()=>{lastScrollAt=Date.now()},{passive:true,capture:true});
@@ -204,4 +222,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script></body></html>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||document.querySelectorAll(".osheet.open").length>0};</script><script>window.AGT_BUILD="20261214-1545";</script>
+<script src="../version.js?v=20261214-1545"></script>
+</body></html>
