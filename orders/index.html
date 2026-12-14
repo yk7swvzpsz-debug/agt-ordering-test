@@ -1,15 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css?v=20261214-1715"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261214-1720"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.8s ease-in-out infinite;cursor:pointer;will-change:background-color,box-shadow,transform}
 @keyframes breathe{0%,100%{background-color:#141418;border-color:rgba(143,211,255,.30);box-shadow:0 0 0 0 rgba(143,211,255,0);transform:scale(1)}50%{background-color:#2f4a5c;border-color:#8FD3FF;box-shadow:0 0 0 2px rgba(143,211,255,.40),0 0 38px 8px rgba(143,211,255,.34);transform:scale(1.008)}}
 @media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF;background-color:#2f4a5c}}
 .ord .tap{font-size:13px;color:var(--ice);margin-top:6px;opacity:.85}
-.sound-banner{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:85;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:13px 20px;border-radius:999px;background:#8FD3FF;color:#06131c;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 5px 0 #4fa6d9;cursor:pointer;animation:bannerIn .25s ease-out}
+.sound-banner{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:85;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:13px 20px;border-radius:28px;background:#8FD3FF;color:#06131c;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 5px 0 #4fa6d9;cursor:pointer;animation:bannerIn .25s ease-out}
 .sound-banner[hidden]{display:none}
-.sound-banner svg{width:22px;height:22px;flex:none}
+.sound-banner svg{width:22px;height:22px;flex:none}.sound-banner span{text-wrap:balance;line-height:1.25}@media (max-width:480px){.sound-banner{width:max-content;max-width:calc(100% - 24px);font-size:15px;padding:11px 18px}}
 @keyframes bannerIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
 #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,calc(-50% + 12px));background:#8FD3FF;color:#06131c;font-weight:800;font-size:20px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:80;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,-50%)}
@@ -125,7 +125,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=20261214-1715"></script><script src="../i18n.js?v=20261214-1715"></script>
+<script src="../config.js?v=20261214-1720"></script><script src="../i18n.js?v=20261214-1720"></script>
 <script>
 const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
 es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
@@ -245,6 +245,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1715";</script>
-<script src="../version.js?v=20261214-1715"></script>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1720";</script>
+<script src="../version.js?v=20261214-1720"></script>
 </body></html>
