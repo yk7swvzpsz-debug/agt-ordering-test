@@ -470,6 +470,62 @@ body.lb-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   .acc-body .items .info h3{font-size:18px}
 }
 @media (prefers-reduced-motion: reduce){.acc-panel,.acc-item.is-open .acc-panel,.acc-chev,.acc-name,.acc-body,.acc-item.is-open .acc-body{transition:none}.acc-body{transform:none}}
+/* ---- online ordering (test copy) ---- */
+.test-pill[hidden]{display:none}
+.test-pill{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12.5px;color:var(--muted);font-weight:600}
+.test-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.full-sec .items li.orderable{cursor:pointer}
+.in-cart{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--accent)}
+.tap-hint{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .28s ease,visibility 0s linear .28s}
+.cartbar.show{transform:none;visibility:visible;transition:transform .28s ease,visibility 0s}
+@media (prefers-reduced-motion: reduce){.cartbar,.cartbar.show{transition:none}}
+.cartbar button{width:100%;max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.cartbar .cb-count{display:inline-flex;min-width:26px;height:26px;padding:0 8px;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.2);font-size:14px}
+body.has-cart{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.sheet-open{overflow:hidden}
+.osheet{position:fixed;inset:0;z-index:60;background:rgba(26,26,26,.4);display:none;align-items:flex-end;justify-content:center}
+.osheet.open{display:flex}
+.opanel{position:relative;background:var(--bg);width:100%;max-width:560px;max-height:94vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.osheet{align-items:center}.opanel{border-radius:20px;max-height:90vh}}
+.opanel .pad{padding:0 20px}
+.oclose{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.ophoto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.opanel .eyebrow{margin:18px 0 4px}
+.opanel h2{margin:0 0 6px;font-size:26px;line-height:1.15}
+.odesc{color:var(--muted);margin:0 0 6px;font-size:16px}
+.obase{font-weight:600;color:var(--accent);margin:0 0 8px}
+.ogroup{border-top:1px solid var(--line);padding:16px 0 6px;margin-top:10px}
+.ogh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.ogh b{font-size:17px}
+.req{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.req.need{color:var(--accent);border-color:var(--accent)}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
+.opt span{flex:1}
+.opt em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.opanel label.fl{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.opanel input[type=text],.opanel input[type=tel],.opanel textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.opanel input:focus,.opanel textarea:focus{outline:none;border-color:var(--accent)}
+.ofoot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px 4px;display:flex;gap:12px;align-items:center;margin-top:16px}
+.step{display:inline-flex;align-items:center;gap:10px;flex:none}
+.step button{appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer}
+.step span{min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.obtn{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:0 16px}
+.obtn[disabled]{background:#CFC7BB;cursor:default}
+.oghost{width:100%;min-height:48px;border:1px solid #CFC7BB;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
+.oline{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.oline .n{font-weight:600}
+.oline .s{font-size:14px;color:var(--muted);margin-top:2px}
+.oline .r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.oline .lt{font-weight:600;font-variant-numeric:tabular-nums}
+.orm{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;padding:0;cursor:pointer}
+.ototal{display:flex;justify-content:space-between;padding:14px 0 0;font-size:18px;font-weight:700}
+.opick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:15px}
+.oerr{color:var(--accent-ink);font-size:14px;min-height:18px;margin-top:10px}
+.ofine{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
+
 </style>
 </head>
 <body>
@@ -497,6 +553,8 @@ body.lb-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   <div class="mwrap menu-head">
     <h1>Menu</h1>
     <p class="menu-meta"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=El+Antojito+Grill+12730+S+Figueroa+St+Los+Angeles+CA" target="_blank" rel="noopener">12730 S Figueroa St, Los Angeles</a></p>
+    <p class="test-pill" id="orderBanner" hidden style="margin-bottom:10px"><i></i>Order received · The kitchen has your order</p>
+    <p class="test-pill"><i></i>Order online for pickup · Test mode, no real charges</p>
     <p class="menu-meta menu-hours"><span class="open" id="openNow"><i></i><span>Hours below</span></span></p>
   </div>
   <div class="acc" id="menu-drawers">
@@ -754,6 +812,44 @@ body.lb-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   if (mq && mq.addEventListener) mq.addEventListener("change", function(e){ if (e.matches) { root.classList.remove("js"); io.disconnect(); } });
 })();
 </script>
+<div class="cartbar" id="cartbar"><button type="button" id="cbView"><span><span class="cb-count" id="cbCnt">0</span>&nbsp; View cart</span><span id="cbTot">$0.00</span></button></div>
+
+<div class="osheet" id="isheet" role="dialog" aria-modal="true" aria-labelledby="iName"><div class="opanel">
+  <button type="button" class="oclose" data-close aria-label="Close">×</button>
+  <img class="ophoto" id="iPhoto" alt="">
+  <div class="pad">
+    <p class="eyebrow" id="iCat"></p>
+    <h2 id="iName" lang="es"></h2>
+    <p class="odesc" id="iDesc"></p>
+    <p class="obase" id="iBase"></p>
+    <div id="iGroups"></div>
+    <label class="fl" for="iNote">Special instructions</label>
+    <textarea id="iNote" rows="2" maxlength="140" placeholder="Anything the kitchen should know"></textarea>
+  </div>
+  <div class="ofoot">
+    <span class="step"><button type="button" id="iMinus" aria-label="Less">−</button><span id="iQty">1</span><button type="button" id="iPlus" aria-label="More">+</button></span>
+    <button type="button" class="obtn" id="iAdd">Add to cart</button>
+  </div>
+</div></div>
+
+<div class="osheet" id="csheet" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="opanel">
+  <button type="button" class="oclose" data-close aria-label="Close">×</button>
+  <div class="pad">
+    <h2 id="cTitle" style="margin-top:22px">Your order</h2>
+    <div id="cLines"></div>
+    <div class="ototal"><span>Total</span><span id="cTot"></span></div>
+    <div class="opick"><b>Pickup</b> · 12730 S Figueroa St, Los Angeles</div>
+    <label class="fl" for="oName">Name</label><input type="text" id="oName" autocomplete="name" maxlength="80">
+    <label class="fl" for="oPhone">Phone</label><input type="tel" id="oPhone" autocomplete="tel" maxlength="30">
+    <div class="oerr" id="oErr"></div>
+    <button type="button" class="obtn" id="oPay" style="width:100%">Checkout</button>
+    <button type="button" class="oghost" data-close>Keep browsing</button>
+    <p class="ofine">Test mode, no real charges · Card 4242 4242 4242 4242</p>
+  </div>
+</div></div>
+<script src="config.js"></script>
+<script src="order.js"></script>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-labelledby="lb-name" hidden>
   <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <figure>

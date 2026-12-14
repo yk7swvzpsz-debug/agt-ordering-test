@@ -94,13 +94,15 @@
     document.querySelectorAll(".full-sec").forEach(function(sec){
       sec.querySelectorAll(".items li").forEach(function(li){
         var h3=li.querySelector("h3"),info=li.querySelector(".info");if(!h3||!info)return;
-        var m=byKey[sec.id+"|"+h3.textContent.trim().toLowerCase()];if(!m)return;
+        var acc=li.closest(".acc-item");var catKey=acc?({comida:"comida",aguas:"aguas frescas",nieves:"nieves"}[acc.id]||acc.id):sec.id;
+        var m=byKey[catKey+"|"+h3.textContent.trim().toLowerCase()];if(!m)return;
         li.classList.add("orderable");li.dataset.itemId=m.id;li.setAttribute("role","button");li.tabIndex=0;li.setAttribute("aria-label","Order "+m.name);
         var tag=document.createElement("span");tag.className="in-cart";tag.style.display="none";info.appendChild(tag);
         rows[m.id]={li:li,tag:tag};
       });
     });
     cart=cart.filter(function(l){return byId[l.id]});save();renderBar();
+    if(/ordered=1/.test(location.search)){sessionStorage.removeItem("ea_cart2");cart=[];renderBar();var ob=document.getElementById("orderBanner");if(ob)ob.hidden=false}
     if(/canceled=1/.test(location.search)&&cart.length){$("#cbView").click();$("#oErr").textContent="Checkout canceled. Your order is still here"}
   }).catch(function(){});
 })();
