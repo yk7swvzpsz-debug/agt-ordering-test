@@ -34,6 +34,46 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 .live.ok i{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
 .wrap{max-width:860px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
+
+.glass{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(143,211,255,.32);background:rgba(143,211,255,.08);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);color:var(--ice);border-radius:999px;padding:10px 16px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.35);transition:background .15s,transform .06s}
+.glass:active{transform:translateY(1px);background:rgba(143,211,255,.16)}
+.glass svg{width:17px;height:17px}
+.row .spacer{flex:1}
+#past{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
+#past.open{display:flex}
+.ph-top{padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:rgba(10,10,11,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ph-in{max-width:860px;margin:0 auto}
+.ph-row{display:flex;align-items:center;gap:12px}
+.ph-row h2{flex:1;margin:0;font-size:26px;letter-spacing:-.3px}
+.ph-search{position:relative;margin-top:12px}
+.ph-search input{padding-left:42px;border-radius:14px;background:#111115}
+.ph-search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--muted)}
+.ph-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:6px 16px calc(40px + env(safe-area-inset-bottom))}
+.ph-list{max-width:860px;margin:0 auto}
+.day{position:sticky;top:0;z-index:2;background:var(--bg);padding:18px 2px 8px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);display:flex;justify-content:space-between}
+.day small{color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none;font-size:13px}
+.po{border:1px solid var(--line);background:var(--card);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.po-h{display:grid;grid-template-columns:52px 74px 1fr auto auto;gap:10px;align-items:center;padding:13px 14px;cursor:pointer}
+.po-h .n{color:var(--ice);font-weight:800}
+.po-h .t{color:var(--muted);font-size:14px}
+.po-h .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po-h .tot{font-weight:800;color:#fff}
+.st{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.st.new{color:var(--ice);border-color:rgba(143,211,255,.45)}
+.po-d{display:none;padding:4px 14px 14px;border-top:1px solid var(--line)}
+.po.open .po-d{display:block}
+.po-d .ph{font-size:17px;color:var(--ice);text-decoration:none;font-weight:600;display:inline-block;margin-top:10px}
+.po-d ul{list-style:none;padding:0;margin:8px 0}
+.po-d li{font-size:17px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
+.po-d li b{color:var(--ice);min-width:32px}
+.po-d li span,.po-d .opts,.po-d .inote,.po-d .note{white-space:normal;overflow:visible;overflow-wrap:anywhere}
+.po-d .opts{font-size:15px;color:var(--ice);margin-top:2px;font-weight:600}
+.po-d .inote{font-size:15px;color:#ffd38f;margin-top:2px}
+.po-d .note{background:rgba(143,211,255,.08);border-left:3px solid var(--ice);padding:8px 10px;border-radius:8px;margin-top:8px}
+.po-d .tot2{display:flex;justify-content:space-between;font-weight:800;font-size:19px;margin-top:10px;color:#fff}
+.ph-more{display:block;margin:18px auto 0}
+.ph-empty{color:var(--muted);text-align:center;padding:40px 0;font-size:17px}
+@media (max-width:520px){.po-h{grid-template-columns:44px 1fr auto;grid-template-areas:"n nm tot" "n t st";row-gap:3px}.po-h .n{grid-area:n}.po-h .nm{grid-area:nm}.po-h .tot{grid-area:tot}.po-h .t{grid-area:t}.po-h .st{grid-area:st;justify-self:end}}
 </style>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap" style="padding-bottom:60px">
@@ -54,7 +94,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
     <h1 data-t="live" style="margin-top:4px"></h1>
     <div class="row">
       <button class="btn" id="sndBtn" data-t="sound"></button>
-      <span class="live" id="live"><i></i><span data-t="connecting"></span></span>
+      <span class="live" id="live"><i></i><span data-t="connecting"></span></span><span class="spacer"></span><button class="glass" id="pastBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="past"></span></button>
     </div>
     <div id="newList"></div>
     <details class="done"><summary><span data-t="doneH"></span> (<span id="doneCnt">0</span>)</summary><div id="doneList"></div></details>
@@ -62,17 +102,24 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   </div>
   <div class="foot"><span class="agt">AGT</span> Sites</div>
 </div>
+<div id="past" role="dialog" aria-modal="true" aria-labelledby="pastTitle">
+  <div class="ph-top"><div class="ph-in">
+    <div class="ph-row"><button class="glass" id="pastBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg><span data-t="back"></span></button><h2 id="pastTitle" data-t="past"></h2><div class="lang"><button data-l="en">EN</button><button data-l="es">ES</button></div></div>
+    <div class="ph-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pastQ" type="search" autocomplete="off"></div>
+  </div></div>
+  <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="../config.js"></script><script src="../i18n.js"></script>
 <script>
-const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",noAccess:"This account isn't linked to a restaurant"},
-es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",noAccess:"Esta cuenta no está ligada a un restaurante"}};
+const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",noAccess:"This account isn't linked to a restaurant"},
+es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",noAccess:"Esta cuenta no está ligada a un restaurante"}};
 const C=window.AGT_CFG;const sb=supabase.createClient(C.url,C.key);
 let L=AGT_lang();let orders=[];let seen=new Set();let first=true;let rid=null;let ctx=null;let soundOn=false;let chan=null;let wake=null;
 const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function T(k){return S[L][k]}
-function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));if(soundOn)$("#sndBtn").textContent=T("soundOn");setLive(liveState);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));render()}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));if(soundOn)$("#sndBtn").textContent=T("soundOn");setLive(liveState);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));$("#pastQ").placeholder=T("search");render();if(pastOpen)renderPast()}
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem("agt_lang",L);applyLang()});
 let liveState=false;function setLive(ok){liveState=ok;$("#live").classList.toggle("ok",ok);$("#live span").textContent=ok?T("liveOk"):T("connecting")}
 function chime(){if(!ctx||!soundOn)return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
@@ -110,6 +157,35 @@ async function showApp(){const {data:links}=await sb.from("restaurant_owners").s
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rid){fetchOrders();if(soundOn)keepAwake()}});
 $("#lbtn").onclick=async()=>{$("#lerr").textContent="";$("#lbtn").disabled=true;const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});$("#lbtn").disabled=false;if(error){$("#lerr").textContent=T("bad");return}showApp()};
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lbtn").click()});
+
+// ---- Past orders ----
+let pastOpen=false,pastRows=[],pastDone=false,pastLoading=false,pastQ="",pastTimer=null,pastSeq=0;const PAGE=40;const expanded=new Set();
+const TZ="America/Los_Angeles";
+function dayKey(d){return new Intl.DateTimeFormat("en-CA",{timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(d)}
+function dayLabel(k){const now=new Date();const t=dayKey(now),y=dayKey(new Date(now.getTime()-86400000));if(k===t)return T("today");if(k===y)return T("yesterday");
+ const [Y,M,D]=k.split("-").map(Number);return new Date(Date.UTC(Y,M-1,D,12)).toLocaleDateString(L==="es"?"es-MX":"en-US",{weekday:"short",month:"short",day:"numeric",timeZone:"UTC"})+(Y!==now.getFullYear()?", "+Y:"")}
+function statusOf(o){return o.status==="done"?["done",T("stDone")]:o.confirmed_at?["conf",T("stConf")]:["new",T("stNew")]}
+function itemCount(o){return (o.items||[]).reduce((a,it)=>a+(it.qty||0),0)}
+function detail(o){return '<a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a><ul>'+(o.items||[]).map(it=>'<li><b>'+it.qty+'×</b><span>'+esc(itemName(it))+(it.category?' <small style="color:var(--muted);font-size:.8em">'+esc(it.category)+'</small>':'')+((it.options&&it.options.length)?'<div class="opts">'+it.options.map(x=>esc(x.name)).join(' · ')+'</div>':'')+(it.note?'<div class="inote">“'+esc(it.note)+'”</div>':'')+'</span></li>').join("")+'</ul>'+(o.notes?'<div class="note"><b>'+T("notes")+':</b> '+esc(o.notes)+'</div>':'')+'<div class="tot2"><span>'+T("total")+'</span><span>'+money(o.total_cents)+'</span></div>'}
+function renderPast(){const list=$("#pastList");if(!pastRows.length){list.innerHTML=pastLoading?'':'<p class="ph-empty">'+T("noPast")+'</p>';$("#pastMore").hidden=true;return}
+ const groups=[];for(const o of pastRows){const k=dayKey(new Date(o.created_at));let g=groups[groups.length-1];if(!g||g.k!==k){g={k,rows:[]};groups.push(g)}g.rows.push(o)}
+ list.innerHTML=groups.map(g=>'<div class="day"><span>'+esc(dayLabel(g.k))+'</span><small>'+g.rows.length+' '+T("orderWord")+' · '+money(g.rows.reduce((a,o)=>a+o.total_cents,0))+'</small></div>'+g.rows.map(o=>{const [sc,sl]=statusOf(o);const tm=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit",timeZone:TZ});const c=itemCount(o);
+  return '<div class="po'+(expanded.has(o.id)?' open':'')+'" data-po="'+o.id+'"><div class="po-h" role="button" tabindex="0" aria-expanded="'+expanded.has(o.id)+'"><span class="n">#'+o.id+'</span><span class="t">'+tm+' · '+c+' '+(c===1?T("itemW"):T("itemsW"))+'</span><span class="nm">'+esc(o.customer_name)+'</span><span class="tot">'+money(o.total_cents)+'</span><span class="st '+sc+'">'+sl+'</span></div><div class="po-d">'+(expanded.has(o.id)?detail(o):'')+'</div></div>'}).join("")).join("");
+ $("#pastMore").hidden=pastDone||!!pastQ}
+async function loadPast(reset){if(pastLoading&&!reset)return;if(reset){pastRows=[];pastDone=false}if(pastDone)return;pastLoading=true;const seq=++pastSeq;
+ let q=sb.from("orders").select("*").order("created_at",{ascending:false}).order("id",{ascending:false});
+ const s=pastQ.trim();
+ if(s){const digits=s.replace(/\D/g,"");const safe=s.replace(/[%,()*\\:]/g," ").trim();const ors=[];const num=s.replace(/^#/,"");if(/^\d+$/.test(num))ors.push("id.eq."+num);if(safe)ors.push("customer_name.ilike.*"+safe+"*");if(digits.length>=3)ors.push("customer_phone.ilike.*"+digits.split("").join("*")+"*");if(ors.length)q=q.or(ors.join(","));q=q.limit(200)}
+ else{q=q.range(pastRows.length,pastRows.length+PAGE-1)}
+ const {data,error}=await q;if(seq!==pastSeq)return;pastLoading=false;if(error){console.error(error);return}
+ pastRows=pastRows.concat(data||[]);if(s||!data||data.length<PAGE)pastDone=true;renderPast()}
+function openPast(){pastOpen=true;pastQ="";$("#pastQ").value="";expanded.clear();$("#past").classList.add("open");document.body.style.overflow="hidden";$("#pastQ").placeholder=T("search");loadPast(true)}
+function closePast(){pastOpen=false;$("#past").classList.remove("open");document.body.style.overflow=""}
+$("#pastBtn").onclick=openPast;$("#pastBack").onclick=closePast;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&pastOpen)closePast()});
+$("#pastMore").onclick=()=>loadPast(false);
+$("#pastQ").addEventListener("input",e=>{pastQ=e.target.value;clearTimeout(pastTimer);pastTimer=setTimeout(()=>loadPast(true),250)});
+$("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;const p=e.target.closest("[data-po]");if(!p)return;const id=+p.dataset.po;if(expanded.has(id))expanded.delete(id);else expanded.add(id);renderPast()});
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
