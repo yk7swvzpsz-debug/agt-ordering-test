@@ -33,6 +33,13 @@
 
   function showReceipt(){
     var ob=document.getElementById("orderBanner");if(!ob)return;ob.hidden=false;
+    // after returning from checkout, always land at the very top of the page (Menu heading, address, full ORDER RECEIVED card visible)
+    function toTop(){if("scrollRestoration" in history)history.scrollRestoration="manual";
+      var go=function(){var root=document.documentElement,prev=root.style.scrollBehavior;root.style.scrollBehavior="auto";window.scrollTo(0,0);root.style.scrollBehavior=prev};
+      go();requestAnimationFrame(function(){go();requestAnimationFrame(go)});setTimeout(go,150);setTimeout(go,500)}
+    toTop();
+    window.addEventListener("pageshow",toTop);
+    window.addEventListener("load",toTop);
     var body=document.getElementById("rcBody");
     var sid=new URLSearchParams(location.search).get("session_id")||"";
     if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){body.innerHTML='<p class="rc-wait">Thanks! The kitchen has your order</p>';return}
@@ -42,9 +49,9 @@
       tries++;
       fetch(C.url+"/functions/v1/order-status?session_id="+encodeURIComponent(sid),{headers:{apikey:C.key}}).then(function(r){return r.json().then(function(d){return {s:r.status,d:d}})}).then(function(x){
         if(x.d&&x.d.found){render(x.d);return}
-        if(x.s===404){fallback();return}
-        if(tries<20){setTimeout(poll,1500)}else fallback();
-      }).catch(function(){if(tries<20)setTimeout(poll,1500);else fallback()});
+        if(x.s===404){fallback();toTop();return}
+        if(tries<20){setTimeout(poll,1500)}else {fallback();toTop()}
+      }).catch(function(){if(tries<20)setTimeout(poll,1500);else {fallback();toTop()}});
     }
     function render(d){
       var items=(d.items||[]).map(function(it){var opts=(it.options||[]).map(function(o){return esc(o.name)}).join(", ");
@@ -52,7 +59,7 @@
       body.innerHTML='<div class="rc-num">#'+esc(d.order_number)+'</div><p class="rc-show">Show this at pickup</p>'+
         '<ul class="rc-items">'+items+'</ul><div class="rc-total"><span>Total</span><span>'+money(d.total_cents)+'</span></div>'+
         '<p class="rc-name">Pickup name: <b>'+esc(d.customer_name)+'</b></p>';
-      ob.scrollIntoView({block:"start"});
+      toTop();
     }
     poll();
   }
