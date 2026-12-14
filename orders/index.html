@@ -1,12 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css?v=20261214-1545"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261214-1650"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.6s ease-in-out infinite;cursor:pointer}
 @keyframes breathe{0%,100%{border-color:rgba(143,211,255,.35);box-shadow:0 0 0 0 rgba(143,211,255,0)}50%{border-color:#8FD3FF;box-shadow:0 0 0 3px rgba(143,211,255,.22),0 0 26px 4px rgba(143,211,255,.28)}}
 @media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF}}
 .ord .tap{font-size:13px;color:var(--ice);margin-top:6px;opacity:.85}
+.sound-banner{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:85;display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);padding:13px 20px;border-radius:999px;background:#8FD3FF;color:#06131c;font-weight:800;font-size:16px;box-shadow:0 10px 30px rgba(0,0,0,.45),0 5px 0 #4fa6d9;cursor:pointer;animation:bannerIn .25s ease-out}
+.sound-banner[hidden]{display:none}
+.sound-banner svg{width:22px;height:22px;flex:none}
+@keyframes bannerIn{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
 #toast{position:fixed;left:50%;top:50%;transform:translate(-50%,calc(-50% + 12px));background:#8FD3FF;color:#06131c;font-weight:800;font-size:20px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:80;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,-50%)}
 .ord li span,.ord .opts,.ord .inote,.ord .note,.ord .who{overflow:visible;white-space:normal;text-overflow:clip;-webkit-line-clamp:unset;overflow-wrap:anywhere;max-height:none}
@@ -86,6 +90,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 .cdlg .acts .btn{flex:1;font-size:18px;padding:16px 12px;border-radius:16px}
 </style>
 <div id="confirmDlg" role="dialog" aria-modal="true" aria-labelledby="cdlgText"><div class="cdlg"><h3 id="cdlgText"></h3><div class="acts"><button class="btn ghost" id="cdlgCancel"></button><button class="btn" id="cdlgYes"></button></div></div></div>
+<div id="soundBanner" class="sound-banner" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span data-t="soundBanner"></span></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap" style="padding-bottom:60px">
   <div class="top"><span class="pill"><span class="dot"></span><span data-t="test"></span></span>
@@ -104,7 +109,6 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
     <p class="sub" style="margin:22px 0 0;font-size:18px;color:var(--ice);font-weight:700">El Antojito Grill</p>
     <h1 data-t="live" style="margin-top:4px"></h1>
     <div class="row">
-      <button class="btn" id="sndBtn" data-t="sound"></button>
       <span class="live" id="live"><i></i><span data-t="connecting"></span></span><span class="spacer"></span><button class="glass" id="pastBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-t="past"></span></button>
     </div>
     <div id="newList"></div>
@@ -121,21 +125,35 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=20261214-1545"></script><script src="../i18n.js?v=20261214-1545"></script>
+<script src="../config.js?v=20261214-1650"></script><script src="../i18n.js?v=20261214-1650"></script>
 <script>
-const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
-es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
+const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
+es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
 const C=window.AGT_CFG;const sb=supabase.createClient(C.url,C.key);
 let L=AGT_lang();let orders=[];let seen=new Set();let first=true;let rid=null;let ctx=null;let soundOn=false;let chan=null;let wake=null;
 const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function T(k){return S[L][k]}
-function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));if(soundOn)$("#sndBtn").textContent=T("soundOn");setLive(liveState);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));$("#pastQ").placeholder=T("search");render();if(pastOpen)renderPast()}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));setLive(liveState);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));$("#pastQ").placeholder=T("search");render();if(pastOpen)renderPast()}
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem("agt_lang",L);applyLang()});
 let liveState=false;function setLive(ok){liveState=ok;$("#live").classList.toggle("ok",ok);$("#live span").textContent=ok?T("liveOk"):T("connecting")}
-function chime(){if(!ctx||!soundOn)return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
+function chime(){if(!audioRunning())return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
 async function keepAwake(){try{if("wakeLock" in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
-$("#sndBtn").onclick=async()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();soundOn=true;$("#sndBtn").textContent=T("soundOn");chime();keepAwake()};
+let audioUnlocked=false,bannerTimer=null;
+function audioRunning(){return !!ctx&&ctx.state==="running"}
+function updateBanner(){const locked=!audioRunning();const show=locked&&!$("#app").hidden;$("#soundBanner").hidden=!show}
+async function unlockAudio(){
+  try{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+    if(ctx.state!=="running"){try{await ctx.resume()}catch(e){}}
+    const buf=ctx.createBuffer(1,1,22050),src=ctx.createBufferSource();src.buffer=buf;src.connect(ctx.destination);src.start(0);
+  }catch(e){}
+  if(audioRunning()&&!audioUnlocked){audioUnlocked=true;keepAwake()}
+  updateBanner();
+}
+["pointerdown","touchend","mousedown","keydown","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
+$("#soundBanner").addEventListener("click",unlockAudio);
+bannerTimer=setInterval(updateBanner,2000);
 function alertNew(){chime();if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function itemName(it){return L==="es"&&it.name_es?it.name_es:it.name}
 function card(o){const unconf=o.status==="new"&&!o.confirmed_at;const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
@@ -187,7 +205,7 @@ async function showApp(){const {data:links}=await sb.from("restaurant_owners").s
  if(!links||!links.length){$("#lerr").textContent=T("noAccess");await sb.auth.signOut();$("#login").hidden=false;return}
  rid=links[0].restaurant_id;$("#login").hidden=true;$("#app").hidden=false;await fetchOrders();startLive();
  setInterval(fetchOrders,30000)}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&rid){fetchOrders();if(soundOn)keepAwake()}});
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden){if(rid)fetchOrders();if(ctx&&ctx.state!=="running"){try{await ctx.resume()}catch(e){}}updateBanner();if(audioRunning())keepAwake()}});
 $("#lbtn").onclick=async()=>{$("#lerr").textContent="";$("#lbtn").disabled=true;const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});$("#lbtn").disabled=false;if(error){$("#lerr").textContent=T("bad");return}showApp()};
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lbtn").click()});
 
@@ -222,6 +240,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||document.querySelectorAll(".osheet.open").length>0};</script><script>window.AGT_BUILD="20261214-1545";</script>
-<script src="../version.js?v=20261214-1545"></script>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1650";</script>
+<script src="../version.js?v=20261214-1650"></script>
 </body></html>
