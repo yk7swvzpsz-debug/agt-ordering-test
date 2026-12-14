@@ -3,9 +3,9 @@
 <link rel="stylesheet" href="agt.css"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.6s ease-in-out infinite;cursor:pointer}
-@keyframes breathe{0%,100%{border-color:rgba(143,211,255,.35);box-shadow:0 0 0 0 rgba(143,211,255,0)}50%{border-color:#8FD3FF;box-shadow:0 0 0 3px rgba(143,211,255,.22),0 0 26px 4px rgba(143,211,255,.28)}}
-@media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF}}
+.ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.8s ease-in-out infinite;cursor:pointer;will-change:background-color,box-shadow,transform}
+@keyframes breathe{0%,100%{background-color:var(--card);border-color:rgba(143,211,255,.35);box-shadow:0 0 0 0 rgba(143,211,255,0);transform:scale(1)}50%{background-color:#1b2a35;border-color:#8FD3FF;box-shadow:0 0 0 2px rgba(143,211,255,.35),0 0 34px 6px rgba(143,211,255,.30);transform:scale(1.008)}}
+@media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF;background-color:#1b2a35}}
 .ord .tap{font-size:13px;color:var(--ice);margin-top:6px;opacity:.85}
 #toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#8FD3FF;color:#06131c;font-weight:800;font-size:20px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:80;white-space:nowrap}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -144,7 +144,21 @@ function upsert(o){const i=orders.findIndex(x=>x.id===o.id);if(i>=0)orders[i]=o;
 document.addEventListener("click",async e=>{const d=e.target.closest("[data-done]"),u=e.target.closest("[data-undo]");const b=d||u;if(!b)return;b.disabled=true;
  const id=+(d?d.dataset.done:u.dataset.undo);const status=d?"done":"new";const {data,error}=await sb.from("orders").update({status}).eq("id",id).select().single();
  if(!error&&data){upsert(data);if(d)toast(T("doneToast").replace("{n}",id))}else b.disabled=false});
-document.addEventListener("click",async e=>{if(e.target.closest("button,a,summary,details.done"))return;const c=e.target.closest(".ord.unconfirmed");if(!c)return;const id=+c.dataset.id;const {data,error}=await sb.from("orders").update({confirmed_at:new Date().toISOString()}).eq("id",id).is("confirmed_at",null).select();
+// confirm only on a deliberate tap: little movement, short press, no scrolling in between
+let tapStart=null,lastScrollAt=0;
+document.addEventListener("scroll",()=>{lastScrollAt=Date.now()},{passive:true,capture:true});
+document.addEventListener("pointerdown",e=>{const c=e.target.closest&&e.target.closest(".ord.unconfirmed");tapStart=(c&&!e.target.closest("button,a,summary"))?{id:c.dataset.id,x:e.clientX,y:e.clientY,t:Date.now(),sy:window.scrollY,scrolled:false}:null},{passive:true});
+document.addEventListener("pointermove",e=>{if(tapStart&&(Math.abs(e.clientX-tapStart.x)>10||Math.abs(e.clientY-tapStart.y)>10))tapStart.moved=true},{passive:true});
+document.addEventListener("pointercancel",()=>{tapStart=null},{passive:true});
+document.addEventListener("touchmove",()=>{if(tapStart)tapStart.touchMoved=true},{passive:true});
+document.addEventListener("click",async e=>{
+ const st=tapStart;tapStart=null;
+ if(e.target.closest("button,a,summary,details.done"))return;const c=e.target.closest(".ord.unconfirmed");if(!c)return;
+ if(!st||st.id!==c.dataset.id)return;
+ if(st.moved||Math.abs(e.clientX-st.x)>10||Math.abs(e.clientY-st.y)>10)return;
+ if(Date.now()-st.t>500)return;
+ if(Math.abs(window.scrollY-st.sy)>2||lastScrollAt>st.t)return;
+ const id=+c.dataset.id;const {data,error}=await sb.from("orders").update({confirmed_at:new Date().toISOString()}).eq("id",id).is("confirmed_at",null).select();
  if(!error){const cur=orders.find(x=>x.id===id);if(cur){cur.confirmed_at=(data&&data[0]&&data[0].confirmed_at)||new Date().toISOString();render()}}});
 let toastT=null;function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2000)}
 async function startLive(){if(chan)await sb.removeChannel(chan);
