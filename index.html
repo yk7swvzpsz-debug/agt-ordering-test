@@ -23,7 +23,7 @@
   <button class="btn" id="payBtn" style="width:100%;margin-top:8px;font-size:18px" data-t="pay"></button>
   <button class="btn ghost" id="closeBtn" style="width:100%;margin-top:16px" data-t="close"></button>
 </div></div>
-<script src="config.js"><\/script><script src="i18n.js"><\/script>
+<script src="config.js"></script><script src="i18n.js"></script>
 <script>
 const C=window.AGT_CFG;let L=AGT_lang();let menu=[];let cart=JSON.parse(sessionStorage.getItem("agt_cart")||"{}");
 const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
@@ -69,4 +69,4 @@ $("#payBtn").onclick=async()=>{
 if(new URLSearchParams(location.search).get("canceled"))$("#topmsg").textContent=AGT_T[L].canceled;
 applyLang();load().catch(()=>{$("#menu").innerHTML='<p class="err">Menu unavailable</p>'});
 window.addEventListener("pageshow",()=>{$("#payBtn").disabled=false});
-<\/script></body></html>
+</script></body></html>

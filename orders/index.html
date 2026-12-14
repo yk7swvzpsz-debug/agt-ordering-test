@@ -53,8 +53,8 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   </div>
   <div class="foot"><span class="agt">AGT</span> Sites</div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"><\/script>
-<script src="../config.js"><\/script><script src="../i18n.js"><\/script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+<script src="../config.js"></script><script src="../i18n.js"></script>
 <script>
 const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",noAccess:"This account isn't linked to a restaurant"},
 es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",noAccess:"Esta cuenta no está ligada a un restaurante"}};
@@ -101,4 +101,4 @@ $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lbtn").click()});
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-<\/script></body></html>
+</script></body></html>
