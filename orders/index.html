@@ -1,6 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · Taquería Demo</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css"></head><body>
+<link rel="stylesheet" href="agt.css"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.fresh{border-color:var(--ice);animation:glow 1s ease-in-out 6}
@@ -34,7 +34,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 
   <div id="login" hidden>
     <h1 data-t="signin"></h1>
-    <p class="sub">Taquería Demo</p>
+    <p class="sub">El Antojito Grill</p>
     <label for="em" data-t="email"></label><input id="em" type="email" autocomplete="username" value="agtsites@gmail.com">
     <label for="pw" data-t="password"></label><input id="pw" type="password" autocomplete="current-password">
     <div class="err" id="lerr"></div>
@@ -42,7 +42,8 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   </div>
 
   <div id="app" hidden>
-    <h1 data-t="live"></h1>
+    <p class="sub" style="margin:22px 0 0;font-size:18px;color:var(--ice);font-weight:700">El Antojito Grill</p>
+    <h1 data-t="live" style="margin-top:4px"></h1>
     <div class="row">
       <button class="btn" id="sndBtn" data-t="sound"></button>
       <span class="live" id="live"><i></i><span data-t="connecting"></span></span>
@@ -73,7 +74,7 @@ function alertNew(){const f=$("#flash");let n=0;const iv=setInterval(()=>{f.clas
 function itemName(it){return L==="es"&&it.name_es?it.name_es:it.name}
 function card(o,fresh){const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
  return '<div class="ord'+(fresh?' fresh':'')+'"><div class="hd"><div><div class="who">'+esc(o.customer_name)+'</div><a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a></div><div class="tm">'+t+'<br>#'+o.id+'</div></div>'+
- '<ul>'+(o.items||[]).map(it=>'<li><b>'+it.qty+'×</b><span>'+esc(itemName(it))+'</span></li>').join("")+'</ul>'+
+ '<ul>'+(o.items||[]).map(it=>'<li><b>'+it.qty+'×</b><span>'+esc(itemName(it))+(it.category?' <small style="color:var(--muted);font-size:.7em">'+esc(it.category)+'</small>':'')+'</span></li>').join("")+'</ul>'+
  (o.notes?'<div class="note"><b>'+T("notes")+':</b> '+esc(o.notes)+'</div>':'')+
  '<div class="act"><div class="big">'+money(o.total_cents)+'</div>'+(o.status==="new"?'<button class="btn" data-done="'+o.id+'">'+T("done")+'</button>':'<button class="btn ghost" data-undo="'+o.id+'">'+T("undo")+'</button>')+'</div></div>'}
 let freshIds=new Set();

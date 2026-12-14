@@ -1,72 +1,1247 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Taquería Demo · Order online</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<div class="wrap">
-  <div class="top"><span class="pill"><span class="dot"></span><span data-t="test"></span></span>
-  <div class="lang"><button data-l="en">EN</button><button data-l="es">ES</button></div></div>
-  <h1>Taquería Demo</h1>
-  <p class="sub" data-t="sub"></p>
-  <p class="test"><b data-t="testCard"></b></p>
-  <p class="err" id="topmsg"></p>
-  <div id="menu"><p class="sub" data-t="loading"></p></div>
-  <div class="foot"><span data-t="powered"></span> <span class="agt">AGT</span> Sites</div>
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){if("scrollRestoration" in history)history.scrollRestoration="manual";var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(n&&n.type==="reload"){if(location.hash)history.replaceState(null,"",location.pathname+location.search);window.scrollTo(0,0);}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El Antojito Grill · 12730 S Figueroa St, Los Angeles</title>
+<meta name="description" content="El Antojito Grill, 12730 S Figueroa St, Los Angeles, CA 90061. Call (323) 757-6148.">
+<meta name="robots" content="noindex">
+<style>
+:root{
+  --bg:#FAF7F2; --ink:#1A1A1A; --muted:#6E6862; --line:#E6E0D6;
+  --accent:#B5452B; --accent-ink:#9A3A23; --agave:#6B7F5E; --card:#FFFFFF;
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--agave);margin:0 0 12px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(28px,4vw,40px)}
+.lead{color:var(--muted);max-width:56ch}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.88);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1.1;text-decoration:none}
+.nav{display:none;gap:28px;font-size:15px}
+.nav a{text-decoration:none;color:var(--muted)}
+.nav a:hover{color:var(--ink)}
+.top .call-mini{display:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .15s,color .15s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-ink)}
+.btn-ghost{border-color:#CFC7BB;color:var(--ink);background:transparent}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* hero */
+.hero{padding:40px 0 48px}
+.hero-grid{display:grid;gap:36px}
+.hero h1{font-size:clamp(44px,8vw,84px);letter-spacing:-.035em}
+.hero .sub{margin:18px 0 0;font-size:19px;color:var(--muted);max-width:34ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.hero-meta{margin-top:26px;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--muted)}
+.hero-meta a{text-decoration:none;border-bottom:1px solid #CFC7BB}
+.open{display:inline-flex;align-items:center;gap:7px;color:var(--ink);font-weight:500}
+.open i{width:8px;height:8px;border-radius:50%;background:var(--agave);display:inline-block}
+.open.closed i{background:#A39C93}
+.hero-photo{margin:0}
+.hero-photo img{width:100%;max-width:220px;border-radius:18px;margin-inline:auto}
+@media (min-width:760px){.hero-photo img{max-width:300px}}
+.hero-photo figcaption{margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+@media (max-width:759px){.hero-photo{order:-1}}
+
+section{padding:64px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+
+/* menu */
+.placeholder{border:1.5px dashed #CFC7BB;border-radius:18px;padding:28px 22px;background:rgba(255,255,255,.5)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:6px;padding:3px 8px;margin-bottom:14px}
+.placeholder h3{font-size:20px;margin-bottom:8px}
+.placeholder p{margin:0;color:var(--muted)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,300px));gap:18px 14px;justify-content:start}
+.gallery figure{margin:0}
+.gallery img{width:100%;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:14px}
+.gallery figcaption{margin-top:8px;font-size:13px;color:var(--muted)}
+
+/* about */
+.about-grid{display:grid;gap:28px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;margin:0;list-style:none}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+.facts li span{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+
+/* reviews */
+.rev-grid{display:grid;gap:14px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.stars{color:var(--accent);letter-spacing:.1em;font-size:15px}
+.rev blockquote{margin:10px 0 16px;font-size:17px}
+.rev footer{font-size:14px;color:var(--muted)}
+.rev footer b{color:var(--ink);font-weight:600}
+.rating-line{font-size:15px;color:var(--muted)}
+
+/* visit */
+.visit-grid{display:grid;gap:18px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.panel h3{font-size:18px;margin-bottom:14px}
+.hours{width:100%;border-collapse:collapse;font-size:16px}
+.hours td{padding:9px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;color:#3A3632;font-variant-numeric:tabular-nums}
+.hours tr:last-child td{border-bottom:0}
+.hours tr.today td{font-weight:600;color:var(--accent-ink)}
+.addr{font-style:normal;font-size:18px;line-height:1.5}
+.addr a{text-decoration:none}
+.visit-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.note{font-size:14px;color:var(--muted);margin:14px 0 0}
+
+footer.site{border-top:1px solid var(--line);padding:36px 0 48px;font-size:14px;color:var(--muted)}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+.mockup-note{font-size:12px;color:#9A938B}
+
+
+@media (min-width:760px){
+  .nav{display:flex}
+  .top .call-mini{display:inline-flex;min-height:40px;padding:0 18px;font-size:15px}
+  .hero{padding:72px 0 80px}
+  .hero-grid{grid-template-columns:1.25fr .75fr;align-items:center;gap:56px}
+    .gallery{grid-template-columns:repeat(4,minmax(0,300px));gap:20px}
+  .about-grid{grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .rev-grid{grid-template-columns:repeat(3,1fr)}
+  .visit-grid{grid-template-columns:1fr 1fr}
+  section{padding:88px 0}
+}
+
+@media (max-width:759px){
+  .hero{padding:26px 0 36px}
+  .hero-grid{gap:24px}
+  .hero .sub{margin-top:12px}
+    .cta{margin-top:20px;gap:8px}
+  .cta .btn{padding:0 18px}
+  .hero-meta{margin-top:18px}
+  .hero-photo img{max-width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%}
+}
+
+/* home menu preview */
+.home-cats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);max-width:680px}
+.home-cats li{border-bottom:1px solid var(--line)}
+.home-cats a{display:grid;grid-template-columns:40px 1fr 24px;align-items:center;gap:8px;padding:18px 4px;text-decoration:none;color:var(--ink);transition:color .15s}
+.home-cats .num{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--muted);align-self:start;padding-top:7px}
+.home-cats .name{display:block;font-size:clamp(28px,6vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1;text-transform:uppercase}
+.home-cats .en{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.home-cats .go{justify-self:end;width:22px;height:22px;color:#B8B0A5;transition:color .15s}
+.home-cats a:hover,.home-cats a:focus-visible,.home-cats a:active,.home-cats a:hover .num,.home-cats a:hover .en,.home-cats a:hover .go{color:var(--accent)}
+.home-menu-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.sample-note{margin:16px 0 0;font-size:12px;color:#9A938B}
+
+/* hero buttons: three equal buttons in one row on phones */
+@media (max-width:759px){
+  .hero .cta{flex-wrap:nowrap;gap:8px}
+  .hero .cta .btn{flex:1 1 0;min-width:0;min-height:46px;padding:0 8px;font-size:15px;gap:6px;white-space:nowrap}
+  .hero .cta .btn svg{width:16px;height:16px}
+}
+@media (max-width:359px){
+  .hero .cta{gap:6px}
+  .hero .cta .btn{padding:0 4px;font-size:14px}
+}
+
+/* address links */
+a.map-link{color:inherit;text-decoration:underline;text-decoration-color:#CFC7BB;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+a.map-link:hover,a.map-link:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
+
+/* scroll reveal: hidden only when JS runs and motion is allowed */
+@media (prefers-reduced-motion: no-preference){
+  html.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+  html.js .reveal.is-visible{opacity:1;transform:none}
+  html.js .reveal.reveal-instant{transition:none}
+}
+
+/* refinement pass: contrast, focus visibility, tap targets, press feedback */
+.mockup-note{color:var(--muted)}
+.sample-note{color:var(--muted)}
+.sample{color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn:focus-visible{border-radius:999px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.m-top .mid{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px}
+.m-top .right{min-width:44px;justify-content:flex-end;padding-left:10px}
+@media (min-width:760px){ .top .call-mini{min-height:44px} }
+@media (hover:hover){ .btn-ghost:active{border-color:var(--ink);background:rgba(26,26,26,.05)} }
+.btn:active{opacity:.85}
+.btn-primary:active{background:var(--accent-ink);opacity:1}
+/* ---------- menu (copied from menu.html) ---------- */
+/* ---------- menu pages ---------- */
+.mwrap{width:min(680px,100% - 40px);margin-inline:auto}
+.m-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.m-top .back{justify-self:start;display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-size:15px;font-weight:500;color:var(--ink);min-height:44px}
+.m-top .back:hover{color:var(--accent)}
+.m-top .back svg{width:18px;height:18px}
+.m-top .mid{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.m-top .right{justify-self:end;font-size:15px;font-weight:600;text-decoration:none;color:var(--accent);min-height:44px;display:inline-flex;align-items:center}
+.m-top .right:hover{color:var(--accent-ink)}
+
+/* category list */
+.m-hero{padding:36px 0 8px}
+.m-hero .eyebrow{margin-bottom:10px}
+.m-hero h1{font-size:clamp(44px,11vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.m-hero .lead{margin:14px 0 0;font-size:17px}
+.m-photo{margin:28px 0 0}
+.m-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 42%;border-radius:18px}
+.m-list-label{margin:36px 0 0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cats{list-style:none;margin:12px 0 0;padding:0;border-top:1px solid var(--line)}
+.cats li{border-bottom:1px solid var(--line)}
+.cats a{display:grid;grid-template-columns:44px 1fr 28px;align-items:center;gap:8px;padding:22px 4px;text-decoration:none;color:var(--ink);transition:color .15s}
+.cats .num{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--muted);font-variant-numeric:tabular-nums;align-self:start;padding-top:10px;transition:color .15s}
+.cats .name{display:block;font-size:clamp(34px,9.5vw,52px);font-weight:700;letter-spacing:-.035em;line-height:1;text-transform:uppercase}
+.cats .en{display:block;margin-top:8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:color .15s}
+.cats .arrow{justify-self:end;width:22px;height:22px;color:#B8B0A5;transition:color .15s,transform .15s}
+.cats a:hover,.cats a:focus-visible,.cats a:active{color:var(--accent)}
+.cats a:hover .num,.cats a:focus-visible .num,.cats a:active .num,
+.cats a:hover .en,.cats a:focus-visible .en,.cats a:active .en,
+.cats a:hover .arrow,.cats a:focus-visible .arrow,.cats a:active .arrow{color:var(--accent)}
+.cats a:hover .arrow,.cats a:focus-visible .arrow{transform:translateX(3px)}
+.cats a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.m-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:32px 0 0}
+.m-actions .btn{padding:0 14px}
+.sample{margin:22px 0 0;font-size:12px;color:#9A938B;text-align:center}
+.m-foot{border-top:1px solid var(--line);margin-top:48px;padding:32px 0 40px;text-align:center;font-size:13px;color:var(--muted)}
+.m-foot a{text-decoration:none;border-bottom:1px solid #CFC7BB}
+
+/* category page */
+.cat-head{padding:52px 0 0;text-align:center}
+.cat-head .eyebrow{margin-bottom:14px}
+.cat-head h1{font-size:clamp(48px,13vw,84px);font-weight:700;letter-spacing:-.04em;line-height:1;text-transform:uppercase}
+.cat-head .sub{margin:18px 0 0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.cat-head .rule{width:40px;height:1px;background:var(--accent);margin:26px auto 0}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 20px;margin:28px 0 0;padding:0 0 18px;border-bottom:1px solid var(--line);list-style:none}
+.tabs a{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:6px 0;border-bottom:1px solid transparent}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.items{list-style:none;margin:0;padding:0}
+.items li{text-align:center;padding:42px 8px;border-bottom:1px solid var(--line)}
+.items h2{font-size:15px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;line-height:1.4}
+.items p{margin:12px auto 0;max-width:40ch;font-size:16px;color:var(--muted);line-height:1.55}
+.items p.price{margin:10px auto 0;font-size:15px;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.prevnext{display:flex;justify-content:space-between;gap:16px;margin:36px 0 0}
+.prevnext a{display:inline-flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink)}
+.prevnext a.next{text-align:right;margin-left:auto}
+.prevnext small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.prevnext b{font-size:20px;font-weight:700;letter-spacing:-.02em;text-transform:uppercase}
+.prevnext a:hover b{color:var(--accent)}
+.cat-cta{display:flex;justify-content:center;margin:44px 0 0}
+
+/* full menu */
+.full-sec{padding:52px 0 0;text-align:center;border-top:0}
+.full-sec + .full-sec{border-top:1px solid var(--line);margin-top:8px}
+.full-sec > h2{font-size:clamp(32px,8vw,44px);font-weight:700;letter-spacing:-.035em;text-transform:uppercase}
+.full-sec .en{margin:10px 0 0;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--agave)}
+.full-sec .items li{padding:32px 8px}
+.full-sec .items li:last-child{border-bottom:0}
+
+@media (min-width:760px){
+  .m-hero{padding:64px 0 8px}
+  .cats a{padding:26px 6px;grid-template-columns:56px 1fr 32px}
+  .cats .num{padding-top:14px}
+  .m-actions{max-width:440px;margin-inline:auto;margin-top:40px}
+  .cat-head{padding-top:80px}
+  .items li{padding:52px 8px}
+  .full-sec .items li{padding:36px 8px}
+}
+@media (max-width:380px){
+  .m-top .mid{font-size:22px}
+  .m-actions .btn{font-size:15px}
+}
+@media (max-width:480px){
+  .tabs{flex-wrap:nowrap;gap:0 14px;justify-content:space-between}
+  .tabs a{font-size:11px;letter-spacing:.1em;white-space:nowrap}
+}
+@media (max-width:389px){
+  .tabs{gap:0 8px}
+  .tabs a{font-size:10px;letter-spacing:.06em}
+}
+
+/* address links */
+a.map-link{color:inherit;text-decoration:underline;text-decoration-color:#CFC7BB;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .15s,text-decoration-color .15s}
+a.map-link:hover,a.map-link:focus-visible{color:var(--accent);text-decoration-color:var(--accent)}
+
+/* ---------- single menu page: sticky category tabs ---------- */
+.menu-intro{padding:36px 0 0;text-align:center}
+.menu-intro .eyebrow{margin-bottom:10px}
+.menu-intro h1{font-size:clamp(44px,11vw,72px);font-weight:700;letter-spacing:-.04em;line-height:1}
+.menu-intro .lead{margin:14px auto 0;font-size:17px;color:var(--muted)}
+.menu-intro .m-photo{margin:28px 0 0}
+.tabbar{position:sticky;top:60px;z-index:15;margin-top:24px;background:rgba(250,247,242,.92);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.tabbar ul{display:flex;justify-content:center;gap:0 22px;margin:0 auto;padding:0 20px;list-style:none;width:min(680px,100%);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabbar ul::-webkit-scrollbar{display:none}
+.tabbar li{flex:none}
+.tabbar a{display:flex;align-items:center;min-height:48px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s}
+.tabbar a:hover{color:var(--ink)}
+.tabbar a[aria-current]{color:var(--accent);border-bottom-color:var(--accent)}
+.tabbar a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:4px}
+.full-sec{scroll-margin-top:124px}
+@media (min-width:760px){ .menu-intro{padding-top:64px} }
+@media (max-width:480px){
+  .tabbar ul{justify-content:space-between;gap:0 14px}
+  .tabbar a{font-size:11px;letter-spacing:.1em}
+}
+@media (max-width:359px){
+  .tabbar ul{justify-content:flex-start;gap:0 16px}
+  .tabbar a{font-size:10px;letter-spacing:.06em}
+}
+
+/* scroll reveal: hidden only when JS runs and motion is allowed */
+@media (prefers-reduced-motion: no-preference){
+  html.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--reveal-delay,0ms)}
+  html.js .reveal.is-visible{opacity:1;transform:none}
+  html.js .reveal.reveal-instant{transition:none}
+}
+
+/* refinement pass: contrast, focus visibility, tap targets, press feedback */
+.mockup-note{color:var(--muted)}
+.sample-note{color:var(--muted)}
+.sample{color:var(--muted)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.btn:focus-visible{border-radius:999px}
+.brand{display:inline-flex;align-items:center;min-height:44px}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.m-top .mid{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px}
+.m-top .right{min-width:44px;justify-content:flex-end;padding-left:10px}
+@media (min-width:760px){ .top .call-mini{min-height:44px} }
+@media (hover:hover){ .btn-ghost:active{border-color:var(--ink);background:rgba(26,26,26,.05)} }
+.btn:active{opacity:.85}
+.btn-primary:active{background:var(--accent-ink);opacity:1}
+/* photo rows (Gallo Giro-style list) */
+.full-sec .items{margin-top:22px;text-align:left}
+.full-sec .items li{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:center;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.full-sec .items li:first-child{border-top:1px solid var(--line)}
+.full-sec .items li:last-child{border-bottom:1px solid var(--line)}
+.items .thumb{display:block;width:112px;height:112px;object-fit:cover;border-radius:14px;background:#EFE9E0}
+.items .info{min-width:0}
+.items .info h3{margin:0;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink)}
+.items .info p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:4px 0 0;max-width:none;font-size:15px;line-height:1.45;color:var(--muted)}
+.items .info p.price{display:block;margin:8px 0 0;font-size:15px;font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+@media (max-width:359px){
+  .full-sec .items li{grid-template-columns:96px 1fr;gap:14px}
+  .items .thumb{width:96px;height:96px}
+}
+@media (min-width:760px){
+  .full-sec{padding-top:64px}
+  .full-sec .items{max-width:640px;margin:28px auto 0}
+  .full-sec .items li{grid-template-columns:120px 1fr;gap:20px;padding:18px 0}
+  .items .thumb{width:120px;height:120px;border-radius:16px}
+  .items .info h3{font-size:18px}
+}
+/* photo lightbox */
+.thumb-btn{display:block;padding:0;border:0;background:none;border-radius:14px;cursor:zoom-in;-webkit-tap-highlight-color:transparent;line-height:0}
+.thumb-btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.lightbox{position:fixed;top:0;left:0;right:0;bottom:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px 0;background:#2B2A28;opacity:0;transition:opacity .3s ease-out;touch-action:none;overscroll-behavior:contain;-webkit-user-select:none;user-select:none}
+.lightbox::before,.lightbox::after{content:"";position:absolute;left:0;right:0;height:320px;background:#2B2A28;pointer-events:none}
+.lightbox::after{top:100%}
+.lightbox::before{bottom:100%}
+.lightbox[hidden]{display:none}
+.lightbox.is-open{opacity:1;transition:opacity .3s cubic-bezier(.22,.61,.36,1)}
+@supports (height: 100lvh){ .lightbox{bottom:auto;height:100lvh;min-height:100vh} }
+.lightbox figure{margin:0;width:100%;transform:scale(.96);transition:transform .3s ease-out}
+.lightbox.is-open figure{transform:none;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.lb-stage{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:calc(min(78vw,460px) + 124px + 88px);overflow:hidden;cursor:pointer;perspective:1400px}
+.lb-card{position:absolute;top:8px;left:50%;width:min(78vw,460px);margin-left:calc(min(78vw,460px) / -2);border-radius:26px;overflow:hidden;background:#FAF7F2;box-shadow:0 24px 60px rgba(0,0,0,.34),0 6px 18px rgba(0,0,0,.20);will-change:transform,opacity;transform-style:preserve-3d}
+.lb-card img{display:block;width:100%;height:min(78vw,460px);object-fit:cover;-webkit-user-drag:none;pointer-events:none;background:#EFE9E0}
+.lb-card .lb-card-info{height:124px;padding:18px 24px 20px;text-align:center;overflow:hidden}
+.lb-card .lb-card-head{display:flex;align-items:baseline;justify-content:center;gap:10px;color:#1A1A1A;font-size:16px;font-weight:600;letter-spacing:-.005em;line-height:1.3;white-space:nowrap}
+.lb-card .lb-card-desc{margin:7px auto 0;max-width:32ch;font-size:14.5px;line-height:1.45;color:#6E6862;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lb-card .lb-card-price{color:#B5452B;font-variant-numeric:tabular-nums}
+.lb-card::after{content:"";position:absolute;inset:0;background:#1A1A1A;opacity:var(--dim,0);pointer-events:none}
+.lb-card.is-empty{visibility:hidden}
+.lb-stage.is-swap .lb-card{animation:lbSwap .2s ease-out}
+@keyframes lbSwap{from{opacity:.35}to{opacity:1}}
+.lb-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.lb-live{position:absolute}
+.lb-dots{position:relative;width:98px;height:12px;margin:-52px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10%,#000 90%,transparent 100%)}
+.lb-dots-track{position:absolute;top:0;left:0;height:12px;transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.lb-dot{position:absolute;top:3px;width:6px;height:6px;border-radius:999px;background:rgba(250,247,242,.42);transform-origin:center;transition:transform .35s cubic-bezier(.22,.61,.36,1),width .35s cubic-bezier(.22,.61,.36,1),background-color .3s ease}
+.lb-dot.is-active{width:18px;background:#FAF7F2}
+.lightbox .lb-close{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:rgba(250,247,242,.12);color:#FAF7F2;cursor:pointer;z-index:3}
+.lightbox .lb-nav{position:absolute;top:calc(8px + min(78vw,460px) / 2);width:52px;height:52px;margin-top:-26px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(22,22,24,.42);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);color:#fff;cursor:pointer;z-index:20;transition:opacity .2s ease,background-color .15s,transform .15s}
+.lightbox .lb-prev{left:10px}
+.lightbox .lb-next{right:10px}
+.lightbox .lb-nav[hidden]{display:none}
+.lightbox .lb-nav:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){ .lightbox .lb-nav:hover{background-color:rgba(22,22,24,.6)} }
+.lightbox .lb-close:focus-visible,.lightbox .lb-nav:focus-visible{outline:2px solid #FAF7F2;outline-offset:2px}
+.lightbox .lb-close svg{width:20px;height:20px}
+.lightbox .lb-nav svg{width:22px;height:22px}
+body.lb-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+@media (min-width:760px){ .lightbox .lb-prev{left:max(24px,calc(50% - 230px - 170px))} .lightbox .lb-next{right:max(24px,calc(50% - 230px - 170px))} }
+@media (prefers-reduced-motion: reduce){
+  .lightbox,.lightbox figure{transition:opacity .2s ease-out}
+  .lightbox figure,.lightbox.is-open figure{transform:none}
+  .lightbox{transition-duration:.15s}
+  .lb-dots-track,.lb-dot{transition:none}
+}
+/* soft landing highlight on the row the carousel closed on */
+.full-sec .items li{transition:background-color 1.2s ease-out}
+.full-sec .items li.row-land{background-color:rgba(181,69,43,.09);border-radius:14px;transition:background-color .3s ease-out}
+@media (prefers-reduced-motion: reduce){
+  .full-sec .items li,.full-sec .items li.row-land{transition:none}
+}
+/* homepage menu-first */
+.menu-home{padding:0}
+.menu-head{padding:32px 0 0;text-align:center}
+.menu-head .eyebrow{margin-bottom:8px}
+.menu-head h1{font-size:clamp(26px,6.5vw,32px);font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.menu-home .tabbar{margin-top:18px}
+#menu{scroll-margin-top:60px}
+.menu-home .sample{margin-bottom:8px}
+/* top bar */
+.topbar{background:#B5452B;color:#fff;height:calc(38px + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+@media (max-width:420px){.topbar{letter-spacing:.07em;font-size:11.5px}}
+@media (max-width:350px){.topbar{letter-spacing:.03em;font-size:10.5px}}
+/* header actions */
+.hdr-actions{display:flex;align-items:center;gap:8px;flex:none}
+.hdr-btn{position:relative;min-height:40px;padding:0 16px;font-size:15px;white-space:nowrap}
+.hdr-btn::after{content:"";position:absolute;left:-2px;right:-2px;top:-3px;bottom:-3px}
+.top .wrap{gap:12px}
+@media (max-width:999px){.nav{display:none}}
+@media (min-width:1000px){.nav{display:flex}}
+@media (max-width:480px){.brand{font-size:21px}.hdr-btn{padding:0 14px;font-size:14px}.hdr-actions{gap:6px}}
+@media (max-width:380px){.brand{font-size:19px}.hdr-btn{padding:0 12px}}
+/* menu heading meta */
+.menu-meta{margin:10px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}
+.menu-meta + .menu-meta{margin-top:2px}
+.menu-head h1 + .menu-meta{margin-top:8px}
+.menu-meta .open{color:var(--muted);font-weight:500;font-size:14px}
+/* accordion */
+.acc{width:min(640px,100% - 40px);margin:22px auto 0;border-top:1px solid var(--line)}
+.acc-item{padding:0;border-top:0;border-bottom:1px solid var(--line)}
+.acc-h{margin:0;font-size:inherit;font-weight:inherit;letter-spacing:0;line-height:inherit}
+.acc-btn{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:76px;padding:18px 0;margin:0;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acc-title{display:block;min-width:0}
+.acc-icon{flex:none;font-size:25px;line-height:1;width:30px;margin-right:-4px;text-align:center}
+.acc-btn .acc-title{margin-right:auto}
+.acc-name{display:block;font-size:clamp(23px,6vw,29px);font-weight:700;letter-spacing:-.035em;line-height:1.05;text-transform:uppercase;transition:color .3s ease}
+.acc-label{display:block;margin-top:6px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--agave)}
+.acc-meta{display:flex;align-items:center;gap:10px;flex:none;color:var(--muted)}
+.acc-count{font-size:13px;font-weight:500;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.acc-chev{width:22px;height:22px;transition:transform .42s cubic-bezier(.32,.72,0,1),color .3s ease}
+.acc-btn:hover .acc-name{color:var(--accent)}
+.acc-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+.acc-item.is-open .acc-chev{transform:rotate(180deg);color:var(--accent)}
+.acc-item.is-open .acc-name{color:var(--accent)}
+/* drawer: JS animates height in px (measured once per toggle), then releases to auto */
+.acc-panel{height:0;overflow:hidden;visibility:hidden;overflow-anchor:none;transition:height .42s cubic-bezier(.32,.72,0,1),visibility 0s linear .42s}
+.acc-item.is-open .acc-panel{visibility:visible;transition:height .42s cubic-bezier(.32,.72,0,1),visibility 0s}
+.acc-inner{overflow:hidden;overflow-anchor:none}
+.acc-body{opacity:0;transform:translateY(-8px);transition:opacity .2s ease-in,transform .26s ease-in}
+.acc-item.is-open .acc-body{opacity:1;transform:none;transition:opacity .34s ease-out .06s,transform .42s cubic-bezier(.32,.72,0,1)}
+.full-sec.acc-body{padding:0;margin:0;border:0;text-align:left;scroll-margin-top:0}
+.acc-body .items{margin:0 0 14px;max-width:none}
+.acc-body .items li:first-child{border-top:1px solid var(--line)}
+.acc-body .items li:last-child{border-bottom:0}
+@media (min-width:760px){.acc-body .items{margin:0 0 16px;max-width:none}}
+/* Toast-style rows: text left, rounded thumbnail right, whole row opens the pop-up */
+.acc-body .items{margin:0 0 10px}
+.acc-body .items li{grid-template-columns:minmax(0,1fr) 84px;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.acc-body .items li:first-child{border-top:1px solid var(--line)}
+.acc-body .items li:last-child{border-bottom:0}
+.acc-body .items .thumb-btn{grid-column:2;grid-row:1;border-radius:12px}
+.acc-body .items .info{grid-column:1;grid-row:1}
+.acc-body .items .thumb{width:84px;height:84px;border-radius:12px}
+.acc-body .items .info h3{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.3}
+.acc-body .items .info p{margin-top:3px;font-size:15px;line-height:1.4}
+.acc-body .items .info p.price{margin-top:8px;font-size:15px;font-weight:500;color:var(--ink)}
+.acc-body .items li:active{background-color:rgba(26,26,26,.04)}
+@media (max-width:359px){
+  .acc-body .items li{grid-template-columns:minmax(0,1fr) 76px;gap:14px}
+  .acc-body .items .thumb{width:76px;height:76px}
+}
+@media (min-width:760px){
+  .acc-body .items{margin:0 0 12px}
+  .acc-body .items li{grid-template-columns:minmax(0,1fr) 88px;gap:24px;padding:22px 0}
+  .acc-body .items .thumb{width:88px;height:88px;border-radius:12px}
+  .acc-body .items .info h3{font-size:18px}
+}
+@media (prefers-reduced-motion: reduce){.acc-panel,.acc-item.is-open .acc-panel,.acc-chev,.acc-name,.acc-body,.acc-item.is-open .acc-body{transition:none}.acc-body{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">Tortas · Tacos · Ice Cream · Aguas Frescas</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">El Antojito Grill</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#visit">Hours &amp; Location</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn btn-primary hdr-btn" href="tel:+13237576148">Call</a>
+      <a class="btn btn-ghost hdr-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=12730+S+Figueroa+St%2C+Los+Angeles%2C+CA+90061" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="menu-home" id="menu">
+  <div class="mwrap menu-head">
+    <h1>Menu</h1>
+    <p class="menu-meta"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=El+Antojito+Grill+12730+S+Figueroa+St+Los+Angeles+CA" target="_blank" rel="noopener">12730 S Figueroa St, Los Angeles</a></p>
+    <p class="menu-meta menu-hours"><span class="open" id="openNow"><i></i><span>Hours below</span></span></p>
+  </div>
+  <div class="acc" id="menu-drawers">
+    <section class="acc-item" id="comida">
+      <h2 class="acc-h"><button type="button" class="acc-btn" id="comida-btn" aria-expanded="false" aria-controls="comida-panel">
+        <span class="acc-icon" aria-hidden="true">🌮</span><span class="acc-title"><span class="acc-name" lang="es">Comida</span><span class="acc-label">Food</span></span>
+        <span class="acc-meta"><span class="acc-count">3</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button></h2>
+      <div class="acc-panel" id="comida-panel" role="region" aria-labelledby="comida-btn" inert>
+        <div class="acc-inner"><div class="full-sec acc-body">
+      <ul class="items">
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Tacos"><img class="thumb" src="assets/menu/yelp-tacos.jpg" width="600" height="600" decoding="async" alt="Tacos topped with meat, onion, cilantro, green salsa and pickled carrots on a paper plate"></button>
+          <div class="info"><h3 lang="es">Tacos</h3><p>Choice of meat. Served with onion, cilantro and sauce inside.</p>
+          <p class="price">$3.00</p></div>
+        </li>
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Burrito"><img class="thumb" src="assets/menu/burrito-asada.jpg" width="600" height="600" decoding="async" alt="A burrito cut in half showing meat, rice and beans, with a small bowl of salsa"></button>
+          <div class="info"><h3 lang="es">Burrito</h3><p>Choice of meat, beans, lettuce, onion, cilantro, spicy sauce.</p>
+          <p class="price">$13.50</p></div>
+        </li>
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Sopes"><img class="thumb" src="assets/menu/yelp-sopes.jpg" width="600" height="600" decoding="async" alt="Two sopes topped with meat, lettuce, sour cream, cheese and guacamole in a takeout container"></button>
+          <div class="info"><h3 lang="es">Sopes</h3><p>Choice of meat, beans, lettuce, sour cream, cheese, spicy sauce.</p>
+          <p class="price">$7.00</p></div>
+        </li>
+      </ul>
+        </div></div>
+      </div>
+    </section>
+    <section class="acc-item" id="aguas">
+      <h2 class="acc-h"><button type="button" class="acc-btn" id="aguas-btn" aria-expanded="false" aria-controls="aguas-panel">
+        <span class="acc-icon" aria-hidden="true">🥤</span><span class="acc-title"><span class="acc-name" lang="es">Aguas Frescas</span><span class="acc-label">Fresh Drinks</span></span>
+        <span class="acc-meta"><span class="acc-count">3</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button></h2>
+      <div class="acc-panel" id="aguas-panel" role="region" aria-labelledby="aguas-btn" inert>
+        <div class="acc-inner"><div class="full-sec acc-body">
+      <ul class="items">
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Agua de Fresa"><img class="thumb" src="assets/menu/agua-fresa.jpg" width="600" height="600" decoding="async" alt="A glass of pink strawberry agua fresca with ice and fresh strawberries"></button>
+          <div class="info"><h3 lang="es">Agua de Fresa</h3><p>Strawberry agua fresca, 100% natural fruit.</p>
+          <p class="price">$5.95</p></div>
+        </li>
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Agua de Tamarindo"><img class="thumb" src="assets/menu/agua-tamarindo.jpg" width="600" height="600" decoding="async" alt="A glass of amber tamarind agua fresca with ice and tamarind pods"></button>
+          <div class="info"><h3 lang="es">Agua de Tamarindo</h3><p>Tamarind agua fresca, 100% natural fruit.</p>
+          <p class="price">$5.95</p></div>
+        </li>
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Agua de Mango"><img class="thumb" src="assets/menu/agua-mango.jpg" width="600" height="600" decoding="async" alt="A glass of golden mango agua fresca with ice and fresh mango cubes"></button>
+          <div class="info"><h3 lang="es">Agua de Mango</h3><p>Mango agua fresca, 100% natural fruit.</p>
+          <p class="price">$5.95</p></div>
+        </li>
+      </ul>
+        </div></div>
+      </div>
+    </section>
+    <section class="acc-item" id="nieves">
+      <h2 class="acc-h"><button type="button" class="acc-btn" id="nieves-btn" aria-expanded="false" aria-controls="nieves-panel">
+        <span class="acc-icon" aria-hidden="true">🍦</span><span class="acc-title"><span class="acc-name" lang="es">Nieves</span><span class="acc-label">Ice Cream</span></span>
+        <span class="acc-meta"><span class="acc-count">3</span><svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
+      </button></h2>
+      <div class="acc-panel" id="nieves-panel" role="region" aria-labelledby="nieves-btn" inert>
+        <div class="acc-inner"><div class="full-sec acc-body">
+      <ul class="items">
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Chamango"><img class="thumb" src="assets/menu/yelp-chamango.jpg" width="600" height="600" decoding="async" alt="A cup of mango nieve with chamoy, Tajín and a tamarind candy stick"></button>
+          <div class="info"><h3 lang="es">Chamango</h3><p>Nieve de mango natural with chamoy and Tajín, topped with fresh chopped mango and chaca chaca tamarind candies.</p>
+          <p class="price">$9.99</p></div>
+        </li>
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Nieve de Fresa"><img class="thumb" src="assets/menu/nieve-fresa.jpg" width="600" height="600" decoding="async" alt="A paper cup of pink strawberry ice cream with a wooden spoon and a fresh strawberry"></button>
+          <div class="info"><h3 lang="es">Nieve de Fresa</h3><p>Strawberry nieve, one of the house flavors.</p>
+          <p class="price">$4.50</p>
 </div>
-<div class="bar" id="bar" hidden><div class="in"><div><div class="tot" id="barTot">$0.00</div><div class="cnt" id="barCnt"></div></div><button class="btn" id="viewBtn" data-t="view"></button></div></div>
-<div class="sheet" id="sheet"><div class="panel">
-  <h2 data-t="your"></h2>
-  <div id="lines"></div>
-  <div class="line" style="border:0"><span class="n" data-t="total"></span><span class="price" id="sheetTot" style="margin:0"></span></div>
-  <label for="nm" data-t="name"></label><input id="nm" autocomplete="name" maxlength="80">
-  <label for="ph" data-t="phone"></label><input id="ph" type="tel" autocomplete="tel" maxlength="30">
-  <label for="nt" data-t="notes"></label><textarea id="nt" rows="2" maxlength="300"></textarea>
-  <div class="err" id="err"></div>
-  <button class="btn" id="payBtn" style="width:100%;margin-top:8px;font-size:18px" data-t="pay"></button>
-  <button class="btn ghost" id="closeBtn" style="width:100%;margin-top:16px" data-t="close"></button>
-</div></div>
-<script src="config.js"></script><script src="i18n.js"></script>
+        </li>
+        <li>
+          <button type="button" class="thumb-btn" data-lightbox aria-label="View larger photo of Nieve de Coco"><img class="thumb" src="assets/menu/nieve-coco.jpg" width="600" height="600" decoding="async" alt="A paper cup of coconut ice cream topped with toasted coconut, beside half a coconut"></button>
+          <div class="info"><h3 lang="es">Nieve de Coco</h3><p>Coconut nieve, one of the house flavors.</p>
+          <p class="price">$4.50</p>
+</div>
+        </li>
+      </ul>
+        </div></div>
+      </div>
+    </section>
+  </div>
+  <div class="mwrap">
+  <div class="cat-cta" data-reveal><a class="btn btn-primary" href="tel:+13237576148"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call to order</a></div>
+  <p class="sample" data-reveal>Sample menu · Prices and photos come from the restaurant&rsquo;s public listings, with a few illustrations. Flavors may vary; ask in store.</p>
+  </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div data-reveal>
+        <p class="eyebrow">About</p>
+        <h2>Restaurant, juice bar, ice cream, carnicería and market</h2>
+        <p class="lead" style="margin-top:18px">Listed as Mexican and Grocery. A customer describes it as “everything in one place”: restaurant, juice bar, ice cream shop, carnicería, and a small market.</p>
+      </div>
+      <ul class="facts" data-reveal>
+        <li><span>Take-out</span>Yes</li>
+        <li><span>Delivery</span>No</li>
+        <li><span>Catering</span>Yes · call to ask</li>
+        <li><span>Credit cards</span>Accepted</li>
+        <li><span>Outdoor seating</span>Yes</li>
+        <li><span>Parking</span>Street, private lot</li>
+        <li><span>Good for</span>Kids, groups, lunch</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Reviews</p>
+        <h2>What neighbors say</h2>
+        <p class="rating-line">Yelp rating 3.5 stars, as shown on the current listing</p>
+      </div>
+      <div class="rev-grid">
+        <article class="rev" data-reveal>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“The best mexican food that's in the neighborhood. Very inexpensive. The staff is very friendly and polite. It can get busy at times but that doesn't mean you'll be waiting alot. My favorite things to get here are the carne asada fries. They are fire!”</blockquote>
+          <footer><b>Jose T.</b> · Dec 3, 2026</footer>
+        </article>
+        <article class="rev" data-reveal>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“This is my new favorite spot in the hood. They have everything in one place. Restaurant, juice bar, ice cream shop, carnicería, and a small market. The food is pretty good, I love their chilaquiles verde! … What made this my favorite spot it that they make their own ice cream!!!”</blockquote>
+          <footer><b>Tania R.</b> · Nov 19, 2026</footer>
+        </article>
+        <article class="rev" data-reveal>
+          <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>“I have found HEAVEN HERE ,FOLKS!”</blockquote>
+          <footer><b>Russell P.</b> · Nov 16, 2026</footer>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <p class="eyebrow">Visit</p>
+        <h2>Hours &amp; location</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="panel" data-reveal>
+          <h3>Hours</h3>
+          <table class="hours">
+            <tbody>
+              <tr data-d="1"><td>Monday</td><td>7:00 am – 10:00 pm</td></tr>
+              <tr data-d="2"><td>Tuesday</td><td>7:00 am – 10:00 pm</td></tr>
+              <tr data-d="3"><td>Wednesday</td><td>7:00 am – 10:00 pm</td></tr>
+              <tr data-d="4"><td>Thursday</td><td>7:00 am – 10:00 pm</td></tr>
+              <tr data-d="5"><td>Friday</td><td>7:00 am – 10:00 pm</td></tr>
+              <tr data-d="6"><td>Saturday</td><td>7:00 am – 10:00 pm</td></tr>
+              <tr data-d="0"><td>Sunday</td><td>7:00 am – 10:00 pm</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="panel" data-reveal>
+          <h3>Find us</h3>
+          <address class="addr">
+            El Antojito Grill<br>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=El+Antojito+Grill+12730+S+Figueroa+St+Los+Angeles+CA" target="_blank" rel="noopener">12730 S Figueroa St<br>Los Angeles, CA 90061</a><br>
+            <a href="tel:+13237576148">(323) 757-6148</a>
+          </address>
+          <div class="visit-actions">
+            <a class="btn btn-primary" href="tel:+13237576148">Call</a>
+            <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=12730+S+Figueroa+St%2C+Los+Angeles%2C+CA+90061" target="_blank" rel="noopener">Directions</a>
+          </div>
+          <p class="note">Catering available. Call to ask.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site" data-reveal>
+  <div class="wrap">
+    <span>© El Antojito Grill · <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=El+Antojito+Grill+12730+S+Figueroa+St+Los+Angeles+CA" target="_blank" rel="noopener">12730 S Figueroa St, Los Angeles, CA 90061</a></span>
+    <span class="mockup-note">Design mockup, not published</span>
+  </div>
+</footer>
+
+
 <script>
-const C=window.AGT_CFG;let L=AGT_lang();let menu=[];let cart=JSON.parse(sessionStorage.getItem("agt_cart")||"{}");
-const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function T(k){return AGT_T[L][k]}
-function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));$("#nt").placeholder=T("notesPh");document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));render()}
-document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem("agt_lang",L);applyLang()});
-async function load(){
-  const h={apikey:C.key};
-  const r=await fetch(C.url+"/rest/v1/restaurants?select=id&slug=eq."+C.restaurant,{headers:h}).then(r=>r.json());
-  menu=await fetch(C.url+"/rest/v1/menu_items?select=id,name,name_es,description,description_es,price_cents&restaurant_id=eq."+r[0].id+"&order=sort_order",{headers:h}).then(r=>r.json());
-  for(const id in cart) if(!menu.find(m=>m.id==id)) delete cart[id];
-  render();
-}
-function nm(m){return L==="es"&&m.name_es?m.name_es:m.name}
-function ds(m){return L==="es"&&m.description_es?m.description_es:m.description}
-function setQ(id,d){cart[id]=Math.max(0,Math.min(20,(cart[id]||0)+d));if(!cart[id])delete cart[id];sessionStorage.setItem("agt_cart",JSON.stringify(cart));render()}
-function ctrl(m){const q=cart[m.id]||0;return q?'<div class="qty"><button data-m="'+m.id+'" aria-label="-">−</button><span>'+q+'</span><button data-p="'+m.id+'" aria-label="+">+</button></div>':'<button class="btn" data-p="'+m.id+'">'+T("add")+'</button>'}
-function render(){
-  if(!menu.length)return;
-  $("#menu").innerHTML=menu.map(m=>'<div class="item"><div><h3>'+esc(nm(m))+'</h3><p>'+esc(ds(m))+'</p><div class="price">'+money(m.price_cents)+'</div></div>'+ctrl(m)+'</div>').join("");
-  const lines=menu.filter(m=>cart[m.id]);const n=lines.reduce((a,m)=>a+cart[m.id],0);const tot=lines.reduce((a,m)=>a+cart[m.id]*m.price_cents,0);
-  $("#bar").hidden=!n;$("#barTot").textContent=money(tot);$("#barCnt").textContent=n+" "+(n===1?T("item"):T("items"));
-  $("#lines").innerHTML=lines.length?lines.map(m=>'<div class="line"><div><div class="n">'+esc(nm(m))+'</div><div class="cnt" style="color:var(--muted);font-size:13px">'+money(m.price_cents)+'</div></div>'+ctrl(m)+'</div>').join(""):'<p class="sub">'+T("empty")+'</p>';
-  $("#sheetTot").textContent=money(tot);
-  if(!n&&$("#sheet").classList.contains("open"))$("#sheet").classList.remove("open");
-}
-document.addEventListener("click",e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p)setQ(p.dataset.p,1);if(m)setQ(m.dataset.m,-1)});
-$("#viewBtn").onclick=()=>{$("#sheet").classList.add("open");$("#err").textContent=""};
-$("#closeBtn").onclick=()=>$("#sheet").classList.remove("open");
-$("#sheet").onclick=e=>{if(e.target.id==="sheet")$("#sheet").classList.remove("open")};
-["nm","ph"].forEach(i=>{const v=localStorage.getItem("agt_"+i);if(v)$("#"+i).value=v});
-$("#payBtn").onclick=async()=>{
-  const name=$("#nm").value.trim(),phone=$("#ph").value.trim();
-  if(!name||phone.replace(/\D/g,"").length<7){$("#err").textContent=T("need");return}
-  localStorage.setItem("agt_nm",name);localStorage.setItem("agt_ph",phone);
-  $("#payBtn").disabled=true;$("#err").textContent="";
-  try{
-    const res=await fetch(C.url+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({restaurant:C.restaurant,lang:L,name,phone,notes:$("#nt").value.trim(),items:Object.entries(cart).map(([id,qty])=>({id:+id,qty}))})});
-    const d=await res.json();if(!res.ok||!d.url)throw new Error(d.error);location.href=d.url;
-  }catch(e){$("#err").textContent=T("fail");$("#payBtn").disabled=false}
-};
-if(new URLSearchParams(location.search).get("canceled"))$("#topmsg").textContent=AGT_T[L].canceled;
-applyLang();load().catch(()=>{$("#menu").innerHTML='<p class="err">Menu unavailable</p>'});
-window.addEventListener("pageshow",()=>{$("#payBtn").disabled=false});
-</script></body></html>
+(function(){
+  // Hours in minutes from midnight, keyed by JS day (0 = Sunday). Source: Yelp, 7:00 AM to 10:00 PM daily.
+  var H = {0:[420,1320],1:[420,1320],2:[420,1320],3:[420,1320],4:[420,1320],5:[420,1320],6:[420,1320]};
+  var now;
+  try {
+    var parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/Los_Angeles",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+    var o = {}; parts.forEach(function(p){o[p.type]=p.value;});
+    var d = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);
+    now = {d:d, m:(+o.hour % 24)*60 + (+o.minute)};
+  } catch(e) { var t=new Date(); now={d:t.getDay(), m:t.getHours()*60+t.getMinutes()}; }
+  var row = document.querySelector('.hours tr[data-d="'+now.d+'"]');
+  if (row) row.classList.add("today");
+  var h = H[now.d], el = document.getElementById("openNow"), txt = el.querySelector("span");
+  function fmt(m){var hh=Math.floor(m/60), mm=m%60, ap=hh>=12?"pm":"am"; hh=hh%12||12; return hh+(mm?":"+String(mm).padStart(2,"0"):"")+" "+ap;}
+  if (now.m >= h[0] && now.m < h[1]) { txt.textContent = "Open now · until " + fmt(h[1]); }
+  else { el.classList.add("closed"); txt.textContent = now.m < h[0] ? "Closed · opens " + fmt(h[0]) : "Closed for today"; }
+})();
+</script>
+<script>
+(function(){
+  var root = document.documentElement;
+  if (!("IntersectionObserver" in window)) return;
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (mq && mq.matches) return;
+  var els = [].slice.call(document.querySelectorAll("[data-reveal]"));
+  if (!els.length) return;
+  // stagger siblings that share a parent
+  var groups = [];
+  els.forEach(function(el){
+    var g = null;
+    for (var i=0;i<groups.length;i++) if (groups[i].parent === el.parentNode) g = groups[i];
+    if (!g) { g = { parent: el.parentNode, items: [] }; groups.push(g); }
+    var idx = g.items.length;
+    g.items.push(el);
+    if (idx > 0) el.style.setProperty("--reveal-delay", Math.min(idx, 6) * 70 + "ms");
+  });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  var vh = window.innerHeight || root.clientHeight;
+  els.forEach(function(el){
+    var r = el.getBoundingClientRect();
+    el.classList.add("reveal");
+    if (r.top < vh && r.bottom > 0) { el.classList.add("reveal-instant", "is-visible"); }
+    else io.observe(el);
+  });
+  root.classList.add("js");
+  function revealHash(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+    var t = document.getElementById(id);
+    if (!t) return;
+    var limit = t.getBoundingClientRect().bottom + window.scrollY;
+    els.forEach(function(el){
+      if (el.classList.contains("is-visible")) return;
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      if (t === el || t.contains(el) || top < limit) {
+        el.classList.add("reveal-instant", "is-visible");
+        io.unobserve(el);
+      }
+    });
+  }
+  window.addEventListener("hashchange", revealHash);
+  window.addEventListener("load", revealHash);
+  revealHash();
+  if (mq && mq.addEventListener) mq.addEventListener("change", function(e){ if (e.matches) { root.classList.remove("js"); io.disconnect(); } });
+})();
+</script>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-labelledby="lb-name" hidden>
+  <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <figure>
+    <div class="lb-stage" id="lb-stage">
+      <button type="button" class="lb-nav lb-prev" aria-label="Previous dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button type="button" class="lb-nav lb-next" aria-label="Next dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+    </div>
+    <p class="lb-live lb-sr" aria-live="polite" aria-atomic="true"><span id="lb-name" lang="es"></span> <span id="lb-price"></span> <span id="lb-pos"></span></p>
+    <div class="lb-dots" id="lb-dots" aria-hidden="true"><div class="lb-dots-track" id="lb-dots-track"></div></div>
+  </figure>
+</div>
+
+<script>
+(function(){
+  var items = [].slice.call(document.querySelectorAll(".acc-item"));
+  var EASE_MS = 420;
+  var GAP = 10; // breathing gap between the sticky header and the drawer title
+  function reduce(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  // decode the drawer photos up front so nothing pops in or reflows while a drawer opens
+  function warm(){
+    [].slice.call(document.querySelectorAll(".acc-item img")).forEach(function(img){
+      if (img.decode) { try { img.decode().catch(function(){}); } catch (e) {} }
+    });
+  }
+  if (document.readyState === "complete") warm(); else window.addEventListener("load", warm);
+  function settle(item, open){
+    var panel = item.querySelector(".acc-panel");
+    panel.style.transition = "";
+    panel.style.height = open ? "auto" : "0px";
+    if (!open) panel.setAttribute("inert", "");
+    item._accTimer = null;
+  }
+
+  // ---- glide the opened drawer's title row to just under the sticky header ----
+  var glide = null;
+  // cubic-bezier(.32,.72,0,1)
+  function bez(a, b, t){ return 3 * a * (1 - t) * (1 - t) * t + 3 * b * (1 - t) * t * t + t * t * t; }
+  function ease(x){
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    var lo = 0, hi = 1, t = x;
+    for (var i = 0; i < 24; i++) {
+      var cx = bez(0.32, 0, t);
+      if (Math.abs(cx - x) < 0.0005) break;
+      if (cx < x) lo = t; else hi = t;
+      t = (lo + hi) / 2;
+    }
+    return bez(0.72, 1, t);
+  }
+  function jumpTo(y){
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    root.style.scrollBehavior = prev;
+  }
+  function cancelGlide(){
+    if (!glide) return;
+    cancelAnimationFrame(glide.raf);
+    glide = null;
+  }
+  function panelFinalHeight(it){
+    return it.classList.contains("is-open") ? it.querySelector(".acc-inner").offsetHeight : 0;
+  }
+  function glideToTitle(item, instant){
+    cancelGlide();
+    var header = document.querySelector(".top");
+    var headH = header ? header.getBoundingClientRect().height : 0;
+    var title = item.querySelector(".acc-h") || item;
+    var y0 = window.scrollY || window.pageYOffset;
+    // layout as it will be once every drawer finishes opening/closing
+    var shift = 0, grow = 0;
+    items.forEach(function(it){
+      var panel = it.querySelector(".acc-panel");
+      var d = panelFinalHeight(it) - panel.getBoundingClientRect().height;
+      grow += d;
+      if (it !== item && (it.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING)) shift += d;
+    });
+    var titleDoc = title.getBoundingClientRect().top + y0 + shift;
+    var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) + grow;
+    var maxY = Math.max(0, docH - window.innerHeight);
+    var target = Math.round(Math.max(0, Math.min(maxY, titleDoc - headH - GAP)));
+    if (instant || reduce()) { jumpTo(target); return; }
+    if (Math.abs(target - y0) < 1) return;
+    var g = { from: y0, to: target, start: null, raf: 0 };
+    glide = g;
+    function step(now){
+      if (glide !== g) return;
+      if (g.start === null) g.start = now;
+      var p = Math.min(1, (now - g.start) / EASE_MS);
+      jumpTo(g.from + (g.to - g.from) * ease(p));
+      if (p < 1) g.raf = requestAnimationFrame(step); else glide = null;
+    }
+    g.raf = requestAnimationFrame(step);
+  }
+  ["touchstart", "wheel", "pointerdown", "keydown"].forEach(function(type){
+    window.addEventListener(type, function(e){
+      // a tap on a drawer header starts its own glide on click; don't cancel that one here
+      if (type === "pointerdown" && e.target.closest && e.target.closest(".acc-btn")) return;
+      cancelGlide();
+    }, { passive: true });
+  });
+
+  function setOpen(item, open, instant, noGlide){
+    var btn = item.querySelector(".acc-btn"), panel = item.querySelector(".acc-panel");
+    clearTimeout(item._accTimer);
+    var from = panel.getBoundingClientRect().height; // current height, even mid-animation
+    item.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) panel.removeAttribute("inert");
+    if (instant || reduce()) {
+      panel.style.transition = "none";
+      settle(item, open);
+      void panel.offsetHeight;
+      panel.style.transition = "";
+    } else {
+      var to = open ? item.querySelector(".acc-inner").offsetHeight : 0; // measured once
+      panel.style.transition = "none";
+      panel.style.height = from + "px";
+      void panel.offsetHeight;
+      panel.style.transition = "";
+      panel.style.height = to + "px";
+      item._accTimer = setTimeout(function(){ settle(item, item.classList.contains("is-open")); }, EASE_MS + 40);
+    }
+    if (open && !noGlide) glideToTitle(item, instant);
+    else if (!open) cancelGlide();
+  }
+  // if the layout width changes while a drawer is open, keep it sized to its content
+  window.addEventListener("resize", function(){
+    cancelGlide();
+    items.forEach(function(item){
+      if (item.classList.contains("is-open") && !item._accTimer) item.querySelector(".acc-panel").style.height = "auto";
+    });
+  });
+  items.forEach(function(item){
+    item.querySelector(".acc-btn").addEventListener("click", function(){
+      setOpen(item, !item.classList.contains("is-open"));
+    });
+  });
+  // pop-up landing reopens a drawer instantly; it positions the page on the row itself, so no title glide
+  window.menuAccOpen = function(item, instant){ if (item && !item.classList.contains("is-open")) setOpen(item, true, instant, true); };
+})();
+</script>
+<script>
+(function(){
+  var lb = document.getElementById("lightbox");
+  if (!lb) return;
+  var stage = document.getElementById("lb-stage");
+  var nameEl = document.getElementById("lb-name");
+  var priceEl = document.getElementById("lb-price");
+  var posEl = document.getElementById("lb-pos");
+  var dotsTrack = document.getElementById("lb-dots-track");
+  var closeBtn = lb.querySelector(".lb-close");
+  var prevBtn = lb.querySelector(".lb-prev");
+  var nextBtn = lb.querySelector(".lb-next");
+  // the carousel cycles through the dishes of the drawer the tapped photo is in
+  var btns = [], dishes = [], N = 0, dots = [];
+  function setScope(sec){
+    btns = [].slice.call((sec || document).querySelectorAll("[data-lightbox]"));
+    dishes = btns.map(function(b){
+      var li = b.closest("li"), im = b.querySelector("img");
+      var n = li.querySelector("h3"), p = li.querySelector(".price"), dsc = li.querySelector(".info p:not(.price)");
+      return { btn: b, li: li, src: im.getAttribute("src"), alt: im.getAttribute("alt") || "", name: n ? n.textContent : "", price: p ? p.textContent : "", desc: dsc ? dsc.textContent.trim() : "" };
+    });
+    N = dishes.length;
+    dotsTrack.textContent = ""; dots = [];
+    for (var k = 0; k < N; k++) { var d = document.createElement("span"); d.className = "lb-dot"; dotsTrack.appendChild(d); dots.push(d); }
+    preloaded = {};
+  }
+  var opener = null, openIndex = 0, index = 0, scrollY = 0, closing = false, closeTimer = null;
+  var preloaded = {};
+
+  // cards: slots -2..2 around the current dish
+  var cards = [];
+  for (var s = -2; s <= 2; s++) {
+    var c = document.createElement("div");
+    c.className = "lb-card";
+    c.setAttribute("aria-hidden", "true");
+    var im = document.createElement("img"); im.width = 600; im.height = 600; im.alt = ""; im.draggable = false;
+    var info = document.createElement("div"); info.className = "lb-card-info";
+    var nm = document.createElement("span"); nm.className = "lb-card-name"; nm.lang = "es";
+    var pr = document.createElement("span"); pr.className = "lb-card-price";
+    var hd = document.createElement("div"); hd.className = "lb-card-head";
+    hd.appendChild(nm); hd.appendChild(pr);
+    var ds = document.createElement("p"); ds.className = "lb-card-desc";
+    info.appendChild(hd); info.appendChild(ds);
+    c.appendChild(im); c.appendChild(info);
+    stage.appendChild(c);
+    cards.push({ el: c, img: im, name: nm, price: pr, desc: ds, slot: s, dish: -99 });
+  }
+
+  // dots (built per drawer in setScope)
+  var CELL = 14, WIN = 5;
+
+  function reduced(){ return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
+  function cardW(){ return cards[2].el.offsetWidth || 1; }
+  function gap(){ return Math.round(Math.max(12, Math.min(20, window.innerWidth * 0.04))); }
+  function step(){ return cardW() + gap(); }
+
+  function preload(i){
+    if (i < 0 || i >= N || preloaded[i]) return;
+    preloaded[i] = true;
+    var p = new Image(); p.src = dishes[i].src;
+  }
+  function fillCard(c){
+    var i = index + c.slot;
+    if (c.dish === i) return;
+    c.dish = i;
+    if (i < 0 || i >= N) { c.el.classList.add("is-empty"); return; }
+    c.el.classList.remove("is-empty");
+    if (c.img.getAttribute("src") !== dishes[i].src) c.img.setAttribute("src", dishes[i].src);
+    c.name.textContent = dishes[i].name;
+    c.price.textContent = dishes[i].price;
+    c.desc.textContent = dishes[i].desc;
+  }
+
+  // progress: 0 at rest, +1 when dragged/moved fully to the next dish, -1 to the previous
+  function layout(progress, animate){
+    var st = step(), red = reduced();
+    var tr = animate && !red ? "transform .3s cubic-bezier(.22,.61,.36,1),opacity .3s ease-out" : "none";
+    cards.forEach(function(c){
+      fillCard(c);
+      var pos = c.slot - progress;
+      var a = Math.min(Math.abs(pos), 1.5);
+      var x = pos * st;
+      var scale = 1 - 0.1 * Math.min(a, 1) - 0.06 * Math.max(0, a - 1);
+      var t = "translate3d(" + x.toFixed(2) + "px,0,0)";
+      if (!red) {
+        var ry = Math.max(-1, Math.min(1, pos)) * -10; // subtle tilt, neighbors turn toward the center
+        t += " rotateY(" + ry.toFixed(2) + "deg)";
+      }
+      t += " scale(" + scale.toFixed(4) + ")";
+      c.el.style.transition = tr;
+      c.el.style.transform = t;
+      c.el.style.opacity = (1 - 0.35 * Math.min(a, 1) - 0.65 * Math.max(0, a - 1)).toFixed(3);
+      c.el.style.setProperty("--dim", (0.22 * Math.min(a, 1)).toFixed(3));
+      c.el.style.zIndex = String(10 - Math.round(Math.abs(pos) * 2));
+    });
+  }
+
+  function updateDots(animate){
+    var start = Math.max(0, Math.min(Math.max(0, N - WIN), index - Math.floor(WIN / 2)));
+    var end = Math.min(N - 1, start + WIN - 1);
+    dotsTrack.style.transition = animate && !reduced() ? "" : "none";
+    dotsTrack.style.transform = "translate3d(" + (-start * CELL + (dotsTrack.parentNode.clientWidth - WIN * CELL) / 2 + (CELL - 6) / 2) + "px,0,0)";
+    dots.forEach(function(d, i){
+      var active = i === index;
+      d.classList.toggle("is-active", active);
+      var w = active ? 18 : 6;
+      // center each dot in its cell; the pill grows evenly
+      d.style.transition = animate && !reduced() ? "" : "none";
+      d.style.left = (i * CELL + (CELL - 6) / 2 - (w - 6) / 2) + "px";
+      var sc = 1;
+      if (i < start || i > end) sc = 0;
+      else if ((i === start && start > 0) || (i === end && end < N - 1)) sc = 0.5;
+      else if ((i === start + 1 && start > 0) || (i === end - 1 && end < N - 1)) sc = 0.8;
+      d.style.transform = "scale(" + sc + ")";
+    });
+  }
+
+  function renderLabels(){
+    var dsh = dishes[index];
+    nameEl.textContent = dsh.name + ",";
+    priceEl.textContent = dsh.price + ",";
+    posEl.textContent = (index + 1) + " of " + N;
+    prevBtn.hidden = index === 0;
+    nextBtn.hidden = index === N - 1;
+    preload(index - 1); preload(index + 1); preload(index + 2); preload(index - 2);
+  }
+  function render(animateSwap, animateDots){
+    cards.forEach(function(c){ c.dish = -99; });
+    layout(0, false);
+    if (animateSwap && reduced()) { stage.classList.remove("is-swap"); void stage.offsetWidth; stage.classList.add("is-swap"); }
+    renderLabels();
+    updateDots(animateDots !== false);
+  }
+
+  var snapTimer = null, animating = false;
+  function go(to){
+    to = Math.max(0, Math.min(N - 1, to));
+    clearTimeout(snapTimer);
+    if (to === index || reduced() || Math.abs(to - index) > 1) {
+      var swap = to !== index;
+      index = to; animating = false; render(swap);
+      return;
+    }
+    var dir = to > index ? 1 : -1;
+    animating = true;
+    layout(dir, true);
+    index = to;
+    renderLabels();
+    updateDots(true);
+    snapTimer = setTimeout(function(){
+      // rotate slots so the new current card is the center one, without visible jump
+      cards.forEach(function(c){ c.slot -= dir; if (c.slot < -2) c.slot += 5; if (c.slot > 2) c.slot -= 5; });
+      animating = false;
+      layout(0, false);
+    }, 310);
+  }
+  function settle(){
+    // finish a running snap immediately
+    if (animating) { clearTimeout(snapTimer); animating = false; }
+  }
+
+  function open(btn){
+    if (!lb.hidden && !closing) return;
+    clearTimeout(closeTimer); clearTimeout(snapTimer); closing = false; animating = false;
+    opener = btn;
+    setScope(btn.closest(".acc-item"));
+    openIndex = index = Math.max(0, btns.indexOf(btn));
+    cards.forEach(function(c, i){ c.slot = i - 2; });
+    scrollY = window.scrollY || window.pageYOffset;
+    document.body.style.top = -scrollY + "px";
+    document.body.classList.add("lb-locked");
+    lb.hidden = false;
+    render(false, false);
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ lb.classList.add("is-open"); }); });
+    closeBtn.focus({ preventScroll: true });
+  }
+  function jumpTo(y){
+    var rootEl = document.documentElement;
+    var prevBehavior = rootEl.style.scrollBehavior;
+    rootEl.style.scrollBehavior = "auto";
+    window.scrollTo(0, y);
+    rootEl.style.scrollBehavior = prevBehavior;
+  }
+  function showRow(li){
+    var limit = li.getBoundingClientRect().bottom + window.scrollY;
+    [].slice.call(document.querySelectorAll("[data-reveal]")).forEach(function(el){
+      if (el.classList.contains("is-visible")) return;
+      var top = el.getBoundingClientRect().top + window.scrollY;
+      if (el === li || li.contains(el) || el.contains(li) || top < limit) el.classList.add("reveal-instant", "is-visible");
+    });
+  }
+  function lockedOffset(){ return -(parseFloat(document.body.style.top) || 0); }
+  function unlockAt(y){
+    // release the lock and land on y within the same frame, with no smooth scrolling
+    var rootEl = document.documentElement;
+    var prevBehavior = rootEl.style.scrollBehavior;
+    rootEl.style.scrollBehavior = "auto";
+    document.body.classList.remove("lb-locked");
+    document.body.style.top = "";
+    window.scrollTo(0, y);
+    rootEl.style.scrollBehavior = prevBehavior;
+  }
+  function targetScroll(li){
+    var header = document.querySelector(".top");
+    var tabs = document.querySelector(".tabbar");
+    var topEdge = (header ? header.offsetHeight : 0) + (tabs ? tabs.offsetHeight : 0);
+    var r = li.getBoundingClientRect();
+    // while locked the body is shifted up by the locked offset
+    var docTop = r.top + (document.body.classList.contains("lb-locked") ? lockedOffset() : window.scrollY);
+    var y = docTop - topEdge - (window.innerHeight - topEdge - r.height) / 2;
+    // while locked the body is position:fixed, so measure the full page height from the body
+    var docH = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, document.body.offsetHeight);
+    var maxY = docH - window.innerHeight;
+    return Math.round(Math.max(0, Math.min(maxY, y)));
+  }
+  var landY = 0, landChanged = false, landTarget = null;
+  function prepareLanding(){
+    landChanged = index !== openIndex;
+    landTarget = dishes[index];
+    if (landChanged && landTarget) {
+      var li = landTarget.li;
+      if (window.menuAccOpen) window.menuAccOpen(li.closest(".acc-item"), true);
+      landY = targetScroll(li);
+      // move the locked page behind the opaque overlay
+      document.body.style.top = -landY + "px";
+      showRow(li);
+    } else {
+      landY = scrollY;
+    }
+  }
+  function highlightRow(li){
+    li.classList.remove("row-land");
+    void li.offsetWidth;
+    li.classList.add("row-land");
+    clearTimeout(li._landTimer);
+    li._landTimer = setTimeout(function(){ li.classList.remove("row-land"); }, reduced() ? 1200 : 1500);
+  }
+  function finish(){
+    var changed = landChanged;
+    var target = landTarget;
+    lb.hidden = true;
+    lb.classList.remove("is-open");
+    unlockAt(landY);
+    if (changed && target) {
+      highlightRow(target.li);
+    }
+    closing = false;
+    var focusBtn = changed && target ? target.btn : opener;
+    if (focusBtn) focusBtn.focus({ preventScroll: true });
+  }
+  function close(){
+    if (lb.hidden || closing) return;
+    closing = true;
+    clearTimeout(snapTimer);
+    prepareLanding();
+    // let the reposition settle behind the opaque overlay, then fade out
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      lb.classList.remove("is-open");
+      closeTimer = setTimeout(finish, reduced() ? 220 : 340);
+    }); });
+  }
+  // pointer: drag follows the finger; small movement = tap (close), larger = swipe
+  var pid = null, sx = 0, sy = 0, dx = 0, moved = false, horiz = false, downTarget = null, lastT = 0, lastX = 0, vx = 0, suppressClick = false;
+  lb.addEventListener("pointerdown", function(e){
+    if (lb.hidden || closing || pid !== null) return;
+    if (e.target.closest && e.target.closest(".lb-close,.lb-nav")) return;
+    settle();
+    layout(0, false);
+    pid = e.pointerId; sx = lastX = e.clientX; sy = e.clientY; dx = 0; moved = false; horiz = false; vx = 0;
+    downTarget = e.target; lastT = e.timeStamp;
+    clearTimeout(snapTimer);
+    if (lb.setPointerCapture) { try { lb.setPointerCapture(pid); } catch (err) {} }
+  });
+  lb.addEventListener("pointermove", function(e){
+    if (e.pointerId !== pid) return;
+    dx = e.clientX - sx;
+    var dy = e.clientY - sy;
+    if (!moved && Math.max(Math.abs(dx), Math.abs(dy)) >= 10) { moved = true; horiz = Math.abs(dx) > Math.abs(dy); }
+    if (!moved || !horiz) return;
+    var dt = e.timeStamp - lastT;
+    if (dt > 0) vx = (e.clientX - lastX) / dt;
+    lastT = e.timeStamp; lastX = e.clientX;
+    var d = dx;
+    if ((index === 0 && d > 0) || (index === N - 1 && d < 0)) d = d * 0.3; // resist at the ends
+    if (!reduced()) layout(-d / step(), false);
+  });
+  function endPointer(e, cancelled){
+    if (e.pointerId !== pid) return;
+    pid = null;
+    suppressClick = true;
+    setTimeout(function(){ suppressClick = false; }, 400);
+    if (cancelled) { layout(0, true); return; }
+    if (!moved) {
+      if (!(downTarget && downTarget.closest && downTarget.closest(".lb-close,.lb-nav"))) close();
+      return;
+    }
+    if (!horiz) { layout(0, true); return; }
+    var w = cardW();
+    var to = index;
+    if (dx < 0 && (dx < -w * 0.18 || vx < -0.4)) to = index + 1;
+    else if (dx > 0 && (dx > w * 0.18 || vx > 0.4)) to = index - 1;
+    to = Math.max(0, Math.min(N - 1, to));
+    if (to === index) { layout(0, true); return; }
+    go(to);
+  }
+  lb.addEventListener("pointerup", function(e){ endPointer(e, false); });
+  lb.addEventListener("pointercancel", function(e){ endPointer(e, true); });
+  lb.addEventListener("dragstart", function(e){ e.preventDefault(); });
+
+  document.addEventListener("click", function(e){
+    var btn = e.target.closest && e.target.closest("[data-lightbox]");
+    if (btn) { open(btn); return; }
+    if (lb.hidden) return;
+    var nav = e.target.closest(".lb-prev,.lb-next");
+    if (suppressClick && e.detail !== 0 && !nav) return; // already handled on pointerup
+    if (nav) { if (suppressClick && e.detail !== 0) { /* arrow taps never start a drag; handle below */ } settle(); go(index + (nav.classList.contains("lb-next") ? 1 : -1)); return; }
+    if (lb.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", function(e){
+    if (lb.hidden) return;
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); settle(); go(index + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); settle(); go(index - 1); }
+    else if (e.key === "Tab") {
+      var f = [closeBtn, prevBtn, nextBtn].filter(function(b){ return !b.hidden; });
+      var i = f.indexOf(document.activeElement);
+      i = e.shiftKey ? (i <= 0 ? f.length - 1 : i - 1) : (i === f.length - 1 || i < 0 ? 0 : i + 1);
+      e.preventDefault();
+      f[i].focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener("resize", function(){ if (!lb.hidden) { layout(0, false); updateDots(false); } });
+})();
+</script>
+<script>
+(function(){
+  // tapping anywhere on a menu row opens the pop-up at that item (same as tapping its photo)
+  document.addEventListener("click", function(e){
+    if (!e.target.closest) return;
+    var li = e.target.closest(".acc-body .items li");
+    if (!li || e.target.closest("[data-lightbox]")) return;
+    if (window.getSelection && String(window.getSelection()).length) return;
+    var b = li.querySelector("[data-lightbox]");
+    if (b) b.click();
+  });
+})();
+</script>
+</body>
+</html>
