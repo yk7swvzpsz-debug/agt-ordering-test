@@ -510,7 +510,7 @@ body.sheet-open{overflow:hidden}
 .opanel input:focus,.opanel textarea:focus{outline:none;border-color:var(--accent)}
 .ofoot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px 4px;display:flex;gap:12px;align-items:center;margin-top:16px}
 .step{display:inline-flex;align-items:center;gap:10px;flex:none}
-.step button{appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer}
+.step button{touch-action:manipulation;-webkit-user-select:none;user-select:none;appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer}
 .step span{min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .obtn{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:0 16px}
 .obtn[disabled]{background:#CFC7BB;cursor:default}
@@ -526,6 +526,18 @@ body.sheet-open{overflow:hidden}
 .oerr{color:var(--accent-ink);font-size:14px;min-height:18px;margin-top:10px}
 .ofine{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
 
+.receipt{margin:18px 0 4px;padding:24px 20px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-align:center}
+.receipt[hidden]{display:none}
+.rc-eyebrow{margin:0;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.rc-num{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:6px 0 2px;color:var(--ink)}
+.rc-show{margin:0 0 14px;font-weight:600;color:var(--accent)}
+.rc-wait{margin:14px 0 4px;color:var(--muted)}
+.rc-items{list-style:none;margin:14px 0 0;padding:0;text-align:left;border-top:1px solid var(--line)}
+.rc-items li{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.rc-items b{min-width:30px}
+.rc-items .o{display:block;font-size:14px;color:var(--muted);margin-top:2px}
+.rc-total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding:12px 0 0}
+.rc-name{margin:10px 0 0;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -553,7 +565,10 @@ body.sheet-open{overflow:hidden}
   <div class="mwrap menu-head">
     <h1>Menu</h1>
     <p class="menu-meta"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=El+Antojito+Grill+12730+S+Figueroa+St+Los+Angeles+CA" target="_blank" rel="noopener">12730 S Figueroa St, Los Angeles</a></p>
-    <p class="test-pill" id="orderBanner" hidden style="margin-bottom:10px"><i></i>Order received · The kitchen has your order</p>
+    <div class="receipt" id="orderBanner" hidden aria-live="polite">
+      <p class="rc-eyebrow">Order received</p>
+      <div id="rcBody"><p class="rc-wait">Confirming your order…</p></div>
+    </div>
     <p class="test-pill"><i></i>Order online for pickup · Test mode, no real charges</p>
     <p class="menu-meta menu-hours"><span class="open" id="openNow"><i></i><span>Hours below</span></span></p>
   </div>

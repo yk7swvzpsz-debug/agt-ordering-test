@@ -15,6 +15,31 @@
   document.querySelectorAll(".osheet").forEach(function(s){s.addEventListener("click",function(e){if(e.target===s)closeSheets()})});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheets()});
 
+  function showReceipt(){
+    var ob=document.getElementById("orderBanner");if(!ob)return;ob.hidden=false;
+    var body=document.getElementById("rcBody");
+    var sid=new URLSearchParams(location.search).get("session_id")||"";
+    if(!/^cs_(test|live)_[A-Za-z0-9]+$/.test(sid)){body.innerHTML='<p class="rc-wait">Thanks! The kitchen has your order</p>';return}
+    var tries=0;
+    function fallback(){body.innerHTML='<p class="rc-wait">Thanks! The kitchen has your order. Give your name at pickup</p>'}
+    function poll(){
+      tries++;
+      fetch(C.url+"/functions/v1/order-status?session_id="+encodeURIComponent(sid),{headers:{apikey:C.key}}).then(function(r){return r.json().then(function(d){return {s:r.status,d:d}})}).then(function(x){
+        if(x.d&&x.d.found){render(x.d);return}
+        if(x.s===404){fallback();return}
+        if(tries<20){setTimeout(poll,1500)}else fallback();
+      }).catch(function(){if(tries<20)setTimeout(poll,1500);else fallback()});
+    }
+    function render(d){
+      var items=(d.items||[]).map(function(it){var opts=(it.options||[]).map(function(o){return esc(o.name)}).join(", ");
+        return '<li><b>'+it.qty+'×</b><span>'+esc(it.name)+(opts?'<span class="o">'+opts+'</span>':'')+(it.note?'<span class="o">“'+esc(it.note)+'”</span>':'')+'</span></li>'}).join("");
+      body.innerHTML='<div class="rc-num">#'+esc(d.order_number)+'</div><p class="rc-show">Show this at pickup</p>'+
+        '<ul class="rc-items">'+items+'</ul><div class="rc-total"><span>Total</span><span>'+money(d.total_cents)+'</span></div>'+
+        '<p class="rc-name">Pickup name: <b>'+esc(d.customer_name)+'</b></p>';
+      ob.scrollIntoView({block:"start"});
+    }
+    poll();
+  }
   function renderBar(){
     var n=count();$("#cartbar").classList.toggle("show",n>0);document.body.classList.toggle("has-cart",n>0);
     $("#cbCnt").textContent=n;$("#cbTot").textContent=money(total());
@@ -102,7 +127,7 @@
       });
     });
     cart=cart.filter(function(l){return byId[l.id]});save();renderBar();
-    if(/ordered=1/.test(location.search)){sessionStorage.removeItem("ea_cart2");cart=[];renderBar();var ob=document.getElementById("orderBanner");if(ob)ob.hidden=false}
+    if(/ordered=1/.test(location.search)){sessionStorage.removeItem("ea_cart2");cart=[];renderBar();showReceipt()}
     if(/canceled=1/.test(location.search)&&cart.length){$("#cbView").click();$("#oErr").textContent="Checkout canceled. Your order is still here"}
   }).catch(function(){});
 })();

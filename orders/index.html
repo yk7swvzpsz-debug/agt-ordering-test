@@ -3,7 +3,13 @@
 <link rel="stylesheet" href="agt.css"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
-.ord.fresh{border-color:var(--ice);animation:glow 1s ease-in-out 6}
+.ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.6s ease-in-out infinite;cursor:pointer}
+@keyframes breathe{0%,100%{border-color:rgba(143,211,255,.35);box-shadow:0 0 0 0 rgba(143,211,255,0)}50%{border-color:#8FD3FF;box-shadow:0 0 0 3px rgba(143,211,255,.22),0 0 26px 4px rgba(143,211,255,.28)}}
+@media (prefers-reduced-motion: reduce){.ord.unconfirmed{animation:none;border-color:#8FD3FF}}
+.ord .tap{font-size:13px;color:var(--ice);margin-top:6px;opacity:.85}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,12px);background:#8FD3FF;color:#06131c;font-weight:800;font-size:20px;padding:14px 26px;border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .35s ease,transform .35s ease;z-index:80;white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.ord li span,.ord .opts,.ord .inote,.ord .note,.ord .who{overflow:visible;white-space:normal;text-overflow:clip;-webkit-line-clamp:unset;overflow-wrap:anywhere;max-height:none}
 @keyframes glow{50%{box-shadow:0 0 0 6px rgba(143,211,255,.35)}}
 .ord .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .ord .who{font-size:24px;font-weight:800}
@@ -29,7 +35,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 .wrap{max-width:860px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
 </style>
-<div id="flash"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap" style="padding-bottom:60px">
   <div class="top"><span class="pill"><span class="dot"></span><span data-t="test"></span></span>
   <div class="lang"><button data-l="en">EN</button><button data-l="es">ES</button></div></div>
@@ -59,8 +65,8 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 <script src="../config.js"></script><script src="../i18n.js"></script>
 <script>
-const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",noAccess:"This account isn't linked to a restaurant"},
-es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",noAccess:"Esta cuenta no está ligada a un restaurante"}};
+const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",sound:"Tap to turn on sound",soundOn:"Sound on",connecting:"Connecting…",liveOk:"Live",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",noAccess:"This account isn't linked to a restaurant"},
+es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",sound:"Toca para activar el sonido",soundOn:"Sonido activado",connecting:"Conectando…",liveOk:"En vivo",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",noAccess:"Esta cuenta no está ligada a un restaurante"}};
 const C=window.AGT_CFG;const sb=supabase.createClient(C.url,C.key);
 let L=AGT_lang();let orders=[];let seen=new Set();let first=true;let rid=null;let ctx=null;let soundOn=false;let chan=null;let wake=null;
 const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
@@ -72,26 +78,29 @@ let liveState=false;function setLive(ok){liveState=ok;$("#live").classList.toggl
 function chime(){if(!ctx||!soundOn)return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
 async function keepAwake(){try{if("wakeLock" in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 $("#sndBtn").onclick=async()=>{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();await ctx.resume();soundOn=true;$("#sndBtn").textContent=T("soundOn");chime();keepAwake()};
-function alertNew(){const f=$("#flash");let n=0;const iv=setInterval(()=>{f.classList.toggle("on");if(++n>=6){clearInterval(iv);f.classList.remove("on")}},300);chime();if(navigator.vibrate)navigator.vibrate([200,100,200])}
+function alertNew(){chime();if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function itemName(it){return L==="es"&&it.name_es?it.name_es:it.name}
-function card(o,fresh){const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
- return '<div class="ord'+(fresh?' fresh':'')+'"><div class="hd"><div><div class="who">'+esc(o.customer_name)+'</div><a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a></div><div class="tm">'+t+'<br>#'+o.id+'</div></div>'+
+function card(o){const unconf=o.status==="new"&&!o.confirmed_at;const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
+ return '<div class="ord'+(unconf?' unconfirmed':'')+'" data-id="'+o.id+'"><div class="hd"><div><div class="who">'+esc(o.customer_name)+'</div><a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a></div><div class="tm">'+t+'<br>#'+o.id+(unconf?'<div class="tap">'+T("tap")+'</div>':'')+'</div></div>'+
  '<ul>'+(o.items||[]).map(it=>'<li><b>'+it.qty+'×</b><span>'+esc(itemName(it))+(it.category?' <small style="color:var(--muted);font-size:.7em">'+esc(it.category)+'</small>':'')+((it.options&&it.options.length)?'<div class="opts">'+it.options.map(function(x){return esc(x.name)}).join(' · ')+'</div>':'')+(it.note?'<div class="inote">“'+esc(it.note)+'”</div>':'')+'</span></li>').join("")+'</ul>'+
  (o.notes?'<div class="note"><b>'+T("notes")+':</b> '+esc(o.notes)+'</div>':'')+
- '<div class="act"><div class="big">'+money(o.total_cents)+'</div>'+(o.status==="new"?'<button class="btn" data-done="'+o.id+'">'+T("done")+'</button>':'<button class="btn ghost" data-undo="'+o.id+'">'+T("undo")+'</button>')+'</div></div>'}
+ '<div class="act"><div class="big">'+money(o.total_cents)+'</div>'+(o.status!=="done"?'<button class="btn" data-done="'+o.id+'">'+T("done")+'</button>':'<button class="btn ghost" data-undo="'+o.id+'">'+T("undo")+'</button>')+'</div></div>'}
 let freshIds=new Set();
-function render(){const nw=orders.filter(o=>o.status==="new"),dn=orders.filter(o=>o.status==="done");
- $("#newList").innerHTML=nw.length?nw.map(o=>card(o,freshIds.has(o.id))).join(""):'<p class="sub" style="font-size:18px">'+T("none")+'</p>';
+function render(){const nw=orders.filter(o=>o.status!=="done"),dn=orders.filter(o=>o.status==="done");
+ $("#newList").innerHTML=nw.length?nw.map(o=>card(o)).join(""):'<p class="sub" style="font-size:18px">'+T("none")+'</p>';
  $("#doneList").innerHTML=dn.map(o=>card(o,false)).join("");$("#doneCnt").textContent=dn.length}
 async function fetchOrders(){const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100);if(error)return;
- let gotNew=false;for(const o of data){if(!seen.has(o.id)){seen.add(o.id);if(!first&&o.status==="new"){gotNew=true;freshIds.add(o.id)}}}
+ let gotNew=false;for(const o of data){if(!seen.has(o.id)){seen.add(o.id);if(!first&&o.status==="new"){gotNew=true}}}
  first=false;orders=data;render();if(gotNew)alertNew()}
 function upsert(o){const i=orders.findIndex(x=>x.id===o.id);if(i>=0)orders[i]=o;else orders.unshift(o);orders.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));render()}
 document.addEventListener("click",async e=>{const d=e.target.closest("[data-done]"),u=e.target.closest("[data-undo]");const b=d||u;if(!b)return;b.disabled=true;
  const id=+(d?d.dataset.done:u.dataset.undo);const status=d?"done":"new";const {data,error}=await sb.from("orders").update({status}).eq("id",id).select().single();
- if(!error&&data){freshIds.delete(id);upsert(data)}else b.disabled=false});
+ if(!error&&data){upsert(data);if(d)toast(T("doneToast").replace("{n}",id))}else b.disabled=false});
+document.addEventListener("click",async e=>{if(e.target.closest("button,a,summary,details.done"))return;const c=e.target.closest(".ord.unconfirmed");if(!c)return;const id=+c.dataset.id;const {data,error}=await sb.from("orders").update({confirmed_at:new Date().toISOString()}).eq("id",id).is("confirmed_at",null).select();
+ if(!error){const cur=orders.find(x=>x.id===id);if(cur){cur.confirmed_at=(data&&data[0]&&data[0].confirmed_at)||new Date().toISOString();render()}}});
+let toastT=null;function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2000)}
 async function startLive(){if(chan)await sb.removeChannel(chan);
- chan=sb.channel("orders-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"orders",filter:"restaurant_id=eq."+rid},p=>{const o=p.new;if(seen.has(o.id))return;seen.add(o.id);freshIds.add(o.id);upsert(o);alertNew()})
+ chan=sb.channel("orders-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"orders",filter:"restaurant_id=eq."+rid},p=>{const o=p.new;if(seen.has(o.id))return;seen.add(o.id);upsert(o);alertNew()})
  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"orders",filter:"restaurant_id=eq."+rid},p=>upsert(p.new))
  .subscribe(s=>setLive(s==="SUBSCRIBED"))}
 async function showApp(){const {data:links}=await sb.from("restaurant_owners").select("restaurant_id");
