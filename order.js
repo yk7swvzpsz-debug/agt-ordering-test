@@ -38,7 +38,7 @@
   function updItem(){
     if(!cur)return;var miss=missing(),b=$("#iAdd");
     document.querySelectorAll("#iGroups .ogroup").forEach(function(el){var g=(cur.m.modifiers||[]).filter(function(x){return x.id===el.dataset.g})[0];var r=el.querySelector(".req");if(g&&g.required)r.textContent=miss.indexOf(g)>=0?"Required":"✓ Chosen"});
-    if(miss.length){b.disabled=true;b.textContent="Choose "+miss[0].name.toLowerCase()}
+    if(miss.length){b.disabled=true;b.textContent=/^choose /i.test(miss[0].name)?miss[0].name:"Choose "+miss[0].name.toLowerCase()}
     else{b.disabled=false;b.textContent="Add to cart · "+money(unit(cur.m,picked())*cur.qty)}
   }
   $("#iGroups").addEventListener("change",updItem);
