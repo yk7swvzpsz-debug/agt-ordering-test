@@ -28,7 +28,8 @@ h2{font-size:clamp(28px,4vw,40px)}
 /* header */
 .top{position:sticky;top:0;z-index:20;background:rgba(250,247,242,.88);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1.1;text-decoration:none}
+.brand{font-weight:700;font-size:26px;letter-spacing:-.03em;line-height:1.1;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.brand:active{opacity:.55}
 .nav{display:none;gap:28px;font-size:15px}
 .nav a{text-decoration:none;color:var(--muted)}
 .nav a:hover{color:var(--ink)}
@@ -561,7 +562,7 @@ body.sheet-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">El Antojito Grill</a>
+    <a class="brand" href="./">El Antojito Grill</a>
     <nav class="nav" aria-label="Main">
       <a href="#menu">Menu</a>
       <a href="#about">About</a>
@@ -881,8 +882,8 @@ body.sheet-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   </div>
 </div>
 </div></div>
-<script src="config.js?v=20261214-1810"></script>
-<script src="order.js?v=20261214-1810"></script>
+<script src="config.js?v=20261214-1815"></script>
+<script src="order.js?v=20261214-1815"></script>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-labelledby="lb-name" hidden>
   <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1373,7 +1374,7 @@ body.sheet-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   });
 })();
 </script>
-<script>window.AGT_BUILD="20261214-1810";</script>
-<script src="version.js?v=20261214-1810"></script>
+<script>window.AGT_BUILD="20261214-1815";</script>
+<script src="version.js?v=20261214-1815"></script>
 </body>
 </html>

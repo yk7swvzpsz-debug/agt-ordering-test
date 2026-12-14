@@ -147,6 +147,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space
 .m-top .back:hover{color:var(--accent)}
 .m-top .back svg{width:18px;height:18px}
 .m-top .mid{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink);text-decoration:none;white-space:nowrap}
+.m-top .mid{-webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.m-top .mid:active{opacity:.55}
 .m-top .right{justify-self:end;font-size:15px;font-weight:600;text-decoration:none;color:var(--accent);min-height:44px;display:inline-flex;align-items:center}
 .m-top .right:hover{color:var(--accent-ink)}
 
@@ -432,7 +434,7 @@ body.sheet-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 <header class="top">
   <div class="wrap m-top">
     <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Home</a>
-    <a class="mid" href="index.html">El Antojito Grill</a>
+    <a class="mid" href="./">El Antojito Grill</a>
     <a class="right" href="tel:+13237576148">Call</a>
   </div>
 </header>
@@ -588,8 +590,8 @@ body.sheet-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   </div>
 </div>
 </div></div>
-<script src="config.js?v=20261214-1810"></script>
-<script src="order.js?v=20261214-1810"></script>
+<script src="config.js?v=20261214-1815"></script>
+<script src="order.js?v=20261214-1815"></script>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-labelledby="lb-name" hidden>
   <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1034,7 +1036,7 @@ body.sheet-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   window.addEventListener("resize", function(){ if (!lb.hidden) { layout(0, false); updateDots(false); } });
 })();
 </script>
-<script>window.AGT_BUILD="20261214-1810";</script>
-<script src="version.js?v=20261214-1810"></script>
+<script>window.AGT_BUILD="20261214-1815";</script>
+<script src="version.js?v=20261214-1815"></script>
 </body>
 </html>
