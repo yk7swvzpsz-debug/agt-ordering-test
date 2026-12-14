@@ -12,7 +12,7 @@
   var lockY=0,sheetPushed=false;
   function anyOpen(){return !!document.querySelector(".osheet.open")}
   function lockPage(){if(document.body.classList.contains("sheet-locked"))return;lockY=window.scrollY||window.pageYOffset||0;document.body.style.top=(-lockY)+"px";document.body.classList.add("sheet-locked","sheet-open")}
-  function unlockPage(){if(!document.body.classList.contains("sheet-locked"))return;document.body.classList.remove("sheet-locked","sheet-open");document.body.style.top="";window.scrollTo(0,lockY)}
+  function unlockPage(){if(!document.body.classList.contains("sheet-locked"))return;var root=document.documentElement,prev=root.style.scrollBehavior;root.style.scrollBehavior="auto";document.body.classList.remove("sheet-locked","sheet-open");document.body.style.top="";try{window.scrollTo({top:lockY,left:0,behavior:"instant"})}catch(e){window.scrollTo(0,lockY)}if(Math.round(window.scrollY)!==Math.round(lockY))window.scrollTo(0,lockY);root.style.scrollBehavior=prev}
   function openSheet(id){var was=anyOpen();$(id).classList.add("open");lockPage();var sc=$(id+" .oscroll");if(sc)sc.scrollTop=0;
     if(!was&&!sheetPushed){try{history.pushState({agtSheet:1},"");sheetPushed=true}catch(e){}}}
   function hideSheets(){document.querySelectorAll(".osheet.open").forEach(function(s){s.classList.remove("open");s.querySelector(".opanel").style.transform=""});unlockPage()}
