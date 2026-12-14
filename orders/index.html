@@ -13,6 +13,8 @@
 .ord ul{list-style:none;padding:0;margin:14px 0}
 .ord li{font-size:20px;padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
 .ord li b{color:var(--ice);min-width:34px}
+.ord .opts{font-size:16px;color:var(--ice);margin-top:3px;font-weight:600}
+.ord .inote{font-size:16px;color:#ffd38f;margin-top:3px}
 .ord .note{background:rgba(143,211,255,.08);border-left:3px solid var(--ice);padding:10px 12px;border-radius:8px;font-size:17px;margin-bottom:12px}
 .ord .act{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #flash{position:fixed;inset:0;background:var(--ice);opacity:0;pointer-events:none;z-index:50;transition:opacity .25s}
@@ -74,7 +76,7 @@ function alertNew(){const f=$("#flash");let n=0;const iv=setInterval(()=>{f.clas
 function itemName(it){return L==="es"&&it.name_es?it.name_es:it.name}
 function card(o,fresh){const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
  return '<div class="ord'+(fresh?' fresh':'')+'"><div class="hd"><div><div class="who">'+esc(o.customer_name)+'</div><a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a></div><div class="tm">'+t+'<br>#'+o.id+'</div></div>'+
- '<ul>'+(o.items||[]).map(it=>'<li><b>'+it.qty+'×</b><span>'+esc(itemName(it))+(it.category?' <small style="color:var(--muted);font-size:.7em">'+esc(it.category)+'</small>':'')+'</span></li>').join("")+'</ul>'+
+ '<ul>'+(o.items||[]).map(it=>'<li><b>'+it.qty+'×</b><span>'+esc(itemName(it))+(it.category?' <small style="color:var(--muted);font-size:.7em">'+esc(it.category)+'</small>':'')+((it.options&&it.options.length)?'<div class="opts">'+it.options.map(function(x){return esc(x.name)}).join(' · ')+'</div>':'')+(it.note?'<div class="inote">“'+esc(it.note)+'”</div>':'')+'</span></li>').join("")+'</ul>'+
  (o.notes?'<div class="note"><b>'+T("notes")+':</b> '+esc(o.notes)+'</div>':'')+
  '<div class="act"><div class="big">'+money(o.total_cents)+'</div>'+(o.status==="new"?'<button class="btn" data-done="'+o.id+'">'+T("done")+'</button>':'<button class="btn ghost" data-undo="'+o.id+'">'+T("undo")+'</button>')+'</div></div>'}
 let freshIds=new Set();

@@ -355,34 +355,58 @@ body.lb-locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
   .full-sec .items li,.full-sec .items li.row-land{transition:none}
 }
 
-/* ---- online ordering (test) ---- */
+/* ---- online ordering (test copy) ---- */
 .test-pill{display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12.5px;color:var(--muted);font-weight:600}
-.test-pill i{width:7px;height:7px;border-radius:50%;background:#E0362C;display:inline-block}
-.order-ctl{margin-top:10px;display:flex;align-items:center;gap:10px}
-.order-ctl .add{appearance:none;border:0;min-height:38px;padding:0 18px;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--accent-ink);transition:transform .06s,box-shadow .06s}
-.order-ctl .add:active,.step button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--accent-ink)}
-.step{display:inline-flex;align-items:center;gap:10px}
-.step button{appearance:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:19px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 2px 0 var(--line)}
-.step span{min-width:16px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
-.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(250,247,242,.94);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s ease}
-.cartbar.show{transform:none}
-.cartbar .in{max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.cartbar .tot{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-.cartbar .cnt{font-size:13px;color:var(--muted)}
-body.has-cart .m-foot{padding-bottom:96px}
-.osheet{position:fixed;inset:0;z-index:60;background:rgba(26,26,26,.45);display:none;align-items:flex-end;justify-content:center}
+.test-pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+.full-sec .items li.orderable{cursor:pointer}
+.in-cart{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;color:var(--accent)}
+.tap-hint{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);display:none}
+.cartbar.show{display:block}
+.cartbar button{width:100%;max-width:680px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.cartbar .cb-count{display:inline-flex;min-width:26px;height:26px;padding:0 8px;align-items:center;justify-content:center;border-radius:999px;background:rgba(255,255,255,.2);font-size:14px}
+body.has-cart .m-foot{padding-bottom:100px}
+body.sheet-open{overflow:hidden}
+.osheet{position:fixed;inset:0;z-index:60;background:rgba(26,26,26,.4);display:none;align-items:flex-end;justify-content:center}
 .osheet.open{display:flex}
-.opanel{background:var(--bg);width:100%;max-width:680px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
-.opanel h2{margin:2px 0 10px;font-size:26px}
-.oline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.oline .n{font-weight:600}.oline .s{font-size:13px;color:var(--muted)}
-.ototal{display:flex;justify-content:space-between;padding:14px 0 4px;font-size:18px;font-weight:700}
-.opanel label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
-.opanel input,.opanel textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.opanel{position:relative;background:var(--bg);width:100%;max-width:560px;max-height:94vh;overflow:auto;-webkit-overflow-scrolling:touch;border-radius:20px 20px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.osheet{align-items:center}.opanel{border-radius:20px;max-height:90vh}}
+.opanel .pad{padding:0 20px}
+.oclose{position:sticky;top:10px;float:right;margin:10px 10px 0 0;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;z-index:2}
+.ophoto{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.opanel .eyebrow{margin:18px 0 4px}
+.opanel h2{margin:0 0 6px;font-size:26px;line-height:1.15}
+.odesc{color:var(--muted);margin:0 0 6px;font-size:16px}
+.obase{font-weight:600;color:var(--accent);margin:0 0 8px}
+.ogroup{border-top:1px solid var(--line);padding:16px 0 6px;margin-top:10px}
+.ogh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.ogh b{font-size:17px}
+.req{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:2px 7px}
+.req.need{color:var(--accent);border-color:var(--accent)}
+.opt{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt input{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:none}
+.opt span{flex:1}
+.opt em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.opanel label.fl{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}
+.opanel input[type=text],.opanel input[type=tel],.opanel textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .opanel input:focus,.opanel textarea:focus{outline:none;border-color:var(--accent)}
+.ofoot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px 4px;display:flex;gap:12px;align-items:center;margin-top:16px}
+.step{display:inline-flex;align-items:center;gap:10px;flex:none}
+.step button{appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;font-weight:600;line-height:1;cursor:pointer}
+.step span{min-width:18px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.obtn{flex:1;min-height:52px;border:0;border-radius:999px;background:var(--accent);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:0 16px}
+.obtn[disabled]{background:#CFC7BB;cursor:default}
+.oghost{width:100%;min-height:48px;border:1px solid #CFC7BB;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:600;margin-top:10px;cursor:pointer}
+.oline{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.oline .n{font-weight:600}
+.oline .s{font-size:14px;color:var(--muted);margin-top:2px}
+.oline .r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.oline .lt{font-weight:600;font-variant-numeric:tabular-nums}
+.orm{background:none;border:0;color:var(--accent);font:inherit;font-size:14px;padding:0;cursor:pointer}
+.ototal{display:flex;justify-content:space-between;padding:14px 0 0;font-size:18px;font-weight:700}
+.opick{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:16px;font-size:15px}
 .oerr{color:var(--accent-ink);font-size:14px;min-height:18px;margin-top:10px}
-.opanel .btn{width:100%;margin-top:8px;cursor:pointer;font:inherit;font-weight:600}
-.opanel .btn-primary{box-shadow:0 3px 0 var(--accent-ink)}
 .ofine{font-size:12.5px;color:var(--muted);text-align:center;margin:12px 0 0}
 </style>
 </head>
@@ -401,7 +425,7 @@ body.has-cart .m-foot{padding-bottom:96px}
     <p class="eyebrow">Menú</p>
     <h1 lang="es">Nuestro menú</h1>
     <p class="lead">Breakfast, tacos, burritos, plates and drinks.</p>
-    <p class="test-pill"><i></i>Online ordering · Test mode, no real charges</p>
+    <p class="test-pill"><i></i>Order online for pickup · Test mode, no real charges</p>
     <figure class="m-photo">
       <img src="assets/green-chile-plate.jpg" width="864" height="1152" alt="A plate of meat in green chile sauce with Mexican rice and refried beans topped with crumbled cheese">
     </figure>
@@ -508,73 +532,43 @@ body.has-cart .m-foot{padding-bottom:96px}
   <div class="mwrap"><a href="index.html">El Antojito Grill</a> · <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=El+Antojito+Grill+12730+S+Figueroa+St+Los+Angeles+CA" target="_blank" rel="noopener">12730 S Figueroa St, Los Angeles</a> · <a href="tel:+13237576148" style="white-space:nowrap">(323) 757-6148</a></div>
 </footer>
 
-<div class="cartbar" id="cartbar" aria-live="polite"><div class="in"><div><div class="tot" id="cbTot">$0.00</div><div class="cnt" id="cbCnt"></div></div><button type="button" class="btn btn-primary" id="cbView" style="cursor:pointer;box-shadow:0 3px 0 var(--accent-ink)">View order</button></div></div>
-<div class="osheet" id="osheet" role="dialog" aria-modal="true" aria-labelledby="oTitle"><div class="opanel">
-  <h2 id="oTitle">Your order</h2>
-  <div id="oLines"></div>
-  <div class="ototal"><span>Total</span><span id="oTot"></span></div>
-  <label for="oName">Name</label><input id="oName" autocomplete="name" maxlength="80">
-  <label for="oPhone">Phone</label><input id="oPhone" type="tel" autocomplete="tel" maxlength="30">
-  <label for="oNotes">Notes (optional)</label><textarea id="oNotes" rows="2" maxlength="300" placeholder="No onions, extra salsa…"></textarea>
-  <div class="oerr" id="oErr"></div>
-  <button type="button" class="btn btn-primary" id="oPay">Checkout</button>
-  <button type="button" class="btn btn-ghost" id="oClose" style="margin-top:12px">Back to menu</button>
-  <p class="ofine">Test mode, no real charges · Card 4242 4242 4242 4242</p>
+<div class="cartbar" id="cartbar"><button type="button" id="cbView"><span><span class="cb-count" id="cbCnt">0</span>&nbsp; View cart</span><span id="cbTot">$0.00</span></button></div>
+
+<div class="osheet" id="isheet" role="dialog" aria-modal="true" aria-labelledby="iName"><div class="opanel">
+  <button type="button" class="oclose" data-close aria-label="Close">×</button>
+  <img class="ophoto" id="iPhoto" alt="">
+  <div class="pad">
+    <p class="eyebrow" id="iCat"></p>
+    <h2 id="iName" lang="es"></h2>
+    <p class="odesc" id="iDesc"></p>
+    <p class="obase" id="iBase"></p>
+    <div id="iGroups"></div>
+    <label class="fl" for="iNote">Special instructions</label>
+    <textarea id="iNote" rows="2" maxlength="140" placeholder="Anything the kitchen should know"></textarea>
+  </div>
+  <div class="ofoot">
+    <span class="step"><button type="button" id="iMinus" aria-label="Less">−</button><span id="iQty">1</span><button type="button" id="iPlus" aria-label="More">+</button></span>
+    <button type="button" class="obtn" id="iAdd">Add to cart</button>
+  </div>
+</div></div>
+
+<div class="osheet" id="csheet" role="dialog" aria-modal="true" aria-labelledby="cTitle"><div class="opanel">
+  <button type="button" class="oclose" data-close aria-label="Close">×</button>
+  <div class="pad">
+    <h2 id="cTitle" style="margin-top:22px">Your order</h2>
+    <div id="cLines"></div>
+    <div class="ototal"><span>Total</span><span id="cTot"></span></div>
+    <div class="opick"><b>Pickup</b> · 12730 S Figueroa St, Los Angeles</div>
+    <label class="fl" for="oName">Name</label><input type="text" id="oName" autocomplete="name" maxlength="80">
+    <label class="fl" for="oPhone">Phone</label><input type="tel" id="oPhone" autocomplete="tel" maxlength="30">
+    <div class="oerr" id="oErr"></div>
+    <button type="button" class="obtn" id="oPay" style="width:100%">Checkout</button>
+    <button type="button" class="oghost" data-close>Keep browsing</button>
+    <p class="ofine">Test mode, no real charges · Card 4242 4242 4242 4242</p>
+  </div>
 </div></div>
 <script src="config.js"></script>
-<script>
-(function(){
-  var C=window.AGT_CFG, menu=[], byKey={}, cart={};
-  try{cart=JSON.parse(sessionStorage.getItem("ea_cart")||"{}")}catch(e){}
-  function $(s){return document.querySelector(s)}
-  function money(c){return "$"+(c/100).toFixed(2)}
-  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-  function save(){sessionStorage.setItem("ea_cart",JSON.stringify(cart))}
-  function ctl(id){var q=cart[id]||0;return q?'<span class="step"><button type="button" data-m="'+id+'" aria-label="Remove one">−</button><span>'+q+'</span><button type="button" data-p="'+id+'" aria-label="Add one">+</button></span>':'<button type="button" class="add" data-p="'+id+'">Add</button>'}
-  function render(){
-    document.querySelectorAll(".order-ctl").forEach(function(el){el.innerHTML=ctl(el.dataset.id)});
-    var lines=menu.filter(function(m){return cart[m.id]}),n=0,t=0;
-    lines.forEach(function(m){n+=cart[m.id];t+=cart[m.id]*m.price_cents});
-    $("#cartbar").classList.toggle("show",n>0);document.body.classList.toggle("has-cart",n>0);
-    $("#cbTot").textContent=money(t);$("#cbCnt").textContent=n+(n===1?" item":" items");
-    $("#oLines").innerHTML=lines.map(function(m){return '<div class="oline"><div><div class="n" lang="es">'+esc(m.name)+'</div><div class="s">'+esc(m.category||"")+' · '+money(m.price_cents)+'</div></div>'+ctl(m.id)+'</div>'}).join("");
-    $("#oTot").textContent=money(t);
-    if(!n)$("#osheet").classList.remove("open");
-  }
-  function setQ(id,d){cart[id]=Math.max(0,Math.min(20,(cart[id]||0)+d));if(!cart[id])delete cart[id];save();render()}
-  document.addEventListener("click",function(e){var p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(p){e.preventDefault();setQ(p.dataset.p,1)}if(m){e.preventDefault();setQ(m.dataset.m,-1)}});
-  $("#cbView").onclick=function(){$("#oErr").textContent="";$("#osheet").classList.add("open")};
-  $("#oClose").onclick=function(){$("#osheet").classList.remove("open")};
-  $("#osheet").addEventListener("click",function(e){if(e.target.id==="osheet")$("#osheet").classList.remove("open")});
-  ["oName","oPhone"].forEach(function(i){var v=localStorage.getItem("ea_"+i);if(v)$("#"+i).value=v});
-  $("#oPay").onclick=function(){
-    var name=$("#oName").value.trim(),phone=$("#oPhone").value.trim();
-    if(!name||phone.replace(/\D/g,"").length<7){$("#oErr").textContent="Add your name and phone";return}
-    localStorage.setItem("ea_oName",name);localStorage.setItem("ea_oPhone",phone);
-    var b=$("#oPay");b.disabled=true;b.textContent="One moment…";$("#oErr").textContent="";
-    fetch(C.url+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({restaurant:C.restaurant,lang:"en",name:name,phone:phone,notes:$("#oNotes").value.trim(),items:Object.keys(cart).map(function(id){return {id:+id,qty:cart[id]}})})})
-    .then(function(r){return r.json().then(function(d){if(!r.ok||!d.url)throw new Error(d.error);location.href=d.url})})
-    .catch(function(){$("#oErr").textContent="Couldn't start checkout. Try again";b.disabled=false;b.textContent="Checkout"});
-  };
-  window.addEventListener("pageshow",function(){var b=$("#oPay");b.disabled=false;b.textContent="Checkout"});
-  var h={apikey:C.key};
-  fetch(C.url+"/rest/v1/restaurants?select=id&slug=eq."+C.restaurant,{headers:h}).then(function(r){return r.json()}).then(function(r){
-    return fetch(C.url+"/rest/v1/menu_items?select=id,category,name,price_cents&restaurant_id=eq."+r[0].id+"&order=sort_order",{headers:h}).then(function(r){return r.json()});
-  }).then(function(items){
-    menu=items;items.forEach(function(m){byKey[(m.category||"").toLowerCase()+"|"+m.name.trim().toLowerCase()]=m});
-    document.querySelectorAll(".full-sec").forEach(function(sec){
-      sec.querySelectorAll(".items li").forEach(function(li){
-        var h3=li.querySelector("h3"),info=li.querySelector(".info");if(!h3||!info)return;
-        var m=byKey[sec.id+"|"+h3.textContent.trim().toLowerCase()];if(!m)return;
-        var d=document.createElement("div");d.className="order-ctl";d.dataset.id=m.id;info.appendChild(d);
-      });
-    });
-    Object.keys(cart).forEach(function(id){if(!menu.some(function(m){return m.id==id}))delete cart[id]});
-    render();
-    if(/canceled=1/.test(location.search)&&Object.keys(cart).length){$("#cbView").click();$("#oErr").textContent="Checkout canceled. Your order is still here"}
-  }).catch(function(){});
-})();
-</script>
+<script src="order.js"></script>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-roledescription="carousel" aria-labelledby="lb-name" hidden>
   <button type="button" class="lb-close" aria-label="Close photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
