@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css?v=20261215-0901"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261215-0903"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.8s ease-in-out infinite;cursor:pointer;will-change:background-color,box-shadow,transform}
@@ -155,7 +155,7 @@ body.conn-lost .wrap{padding-top:74px}
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=20261215-0901"></script><script src="../i18n.js?v=20261215-0901"></script>
+<script src="../config.js?v=20261215-0903"></script><script src="../i18n.js?v=20261215-0903"></script>
 <script>
 const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",offline:"Offline",connLost:"Connection lost",reconnecting:"Reconnecting…",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant",menu:"Menu",menuTitle:"Menu",menuHint:"Turn an item off when it's sold out. It comes back automatically tomorrow.",available:"Available",soldOut:"Sold out",menuErr:"Couldn't save. Try again",menuLoadErr:"Couldn't load the menu. Try again"},
 es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",offline:"Sin conexión",connLost:"Se perdió la conexión",reconnecting:"Reconectando…",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante",menu:"Menú",menuTitle:"Menú",menuHint:"Apaga un producto cuando se agote. Mañana vuelve a aparecer solo.",available:"Disponible",soldOut:"Agotado",menuErr:"No se pudo guardar. Intenta de nuevo",menuLoadErr:"No se pudo cargar el menú. Intenta de nuevo"}};
@@ -346,6 +346,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script><script>window.AGT_UPDATE_BUSY=function(){return !!menuOpen||!!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261215-0901";</script>
-<script src="../version.js?v=20261215-0901"></script>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!menuOpen||!!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261215-0903";</script>
+<script src="../version.js?v=20261215-0903"></script>
 </body></html>
