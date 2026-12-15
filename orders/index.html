@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css?v=20261214-1820"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261214-1900"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.8s ease-in-out infinite;cursor:pointer;will-change:background-color,box-shadow,transform}
@@ -125,7 +125,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=20261214-1820"></script><script src="../i18n.js?v=20261214-1820"></script>
+<script src="../config.js?v=20261214-1900"></script><script src="../i18n.js?v=20261214-1900"></script>
 <script>
 const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
 es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
@@ -136,13 +136,16 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function T(k){return S[L][k]}
 function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));setLive(liveState);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));$("#pastQ").placeholder=T("search");render();if(pastOpen)renderPast()}
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem("agt_lang",L);applyLang()});
+// Sound feature flag: set to true to bring back chimes, repeat chime, audio unlock and the sound banner.
+const SOUND_ENABLED=false;
 let liveState=false;function setLive(ok){liveState=ok;$("#live").classList.toggle("ok",ok);$("#live span").textContent=ok?T("liveOk"):T("connecting")}
-function chime(){if(!audioRunning())return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
+function chime(){if(!SOUND_ENABLED||!audioRunning())return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
 async function keepAwake(){try{if("wakeLock" in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 let audioUnlocked=false,bannerTimer=null;
 function audioRunning(){return !!ctx&&ctx.state==="running"}
-function updateBanner(){const locked=!audioRunning();const show=locked&&!$("#app").hidden;$("#soundBanner").hidden=!show}
+function updateBanner(){if(!SOUND_ENABLED){$("#soundBanner").hidden=true;return}const locked=!audioRunning();const show=locked&&!$("#app").hidden;$("#soundBanner").hidden=!show}
 async function unlockAudio(){
+  if(!SOUND_ENABLED)return;
   try{
     ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
     if(ctx.state!=="running"){try{await ctx.resume()}catch(e){}}
@@ -151,15 +154,15 @@ async function unlockAudio(){
   if(audioRunning()&&!audioUnlocked){audioUnlocked=true;keepAwake()}
   updateBanner();
 }
-["pointerdown","touchend","mousedown","keydown","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
+if(SOUND_ENABLED){["pointerdown","touchend","mousedown","keydown","click"].forEach(ev=>document.addEventListener(ev,unlockAudio,{passive:true,capture:true}));
 $("#soundBanner").addEventListener("click",unlockAudio);
-bannerTimer=setInterval(updateBanner,2000);
+bannerTimer=setInterval(updateBanner,2000)}else{$("#soundBanner").hidden=true}
 // repeat reminder: while any order is unconfirmed, one chime every 10 minutes, counted from the most recent chime
 const REPEAT_MS=(window.AGT_REPEAT_MS)||10*60*1000;let lastChimeAt=Date.now();
 function chimeAndMark(){const played=audioRunning();chime();if(played)lastChimeAt=Date.now()}
-["pointerdown","touchend","keydown","click"].forEach(ev=>document.addEventListener(ev,()=>{setTimeout(()=>{if(audioRunning()&&orders.some(o=>o.status==="new"&&!o.confirmed_at)&&Date.now()-lastChimeAt>=REPEAT_MS)chimeAndMark()},300)},{passive:true}));
-setInterval(()=>{const waiting=orders.some(o=>o.status==="new"&&!o.confirmed_at);if(waiting&&Date.now()-lastChimeAt>=REPEAT_MS){if(audioRunning())chimeAndMark()}},15000);
-function alertNew(){chimeAndMark();if(navigator.vibrate)navigator.vibrate([200,100,200])}
+if(SOUND_ENABLED)["pointerdown","touchend","keydown","click"].forEach(ev=>document.addEventListener(ev,()=>{setTimeout(()=>{if(audioRunning()&&orders.some(o=>o.status==="new"&&!o.confirmed_at)&&Date.now()-lastChimeAt>=REPEAT_MS)chimeAndMark()},300)},{passive:true}));
+if(SOUND_ENABLED)setInterval(()=>{const waiting=orders.some(o=>o.status==="new"&&!o.confirmed_at);if(waiting&&Date.now()-lastChimeAt>=REPEAT_MS){if(audioRunning())chimeAndMark()}},15000);
+function alertNew(){if(SOUND_ENABLED)chimeAndMark();if(navigator.vibrate)navigator.vibrate([200,100,200])}
 function itemName(it){return L==="es"&&it.name_es?it.name_es:it.name}
 function card(o){const unconf=o.status==="new"&&!o.confirmed_at;const t=new Date(o.created_at).toLocaleTimeString(L==="es"?"es-MX":"en-US",{hour:"numeric",minute:"2-digit"});
  return '<div class="ord'+(unconf?' unconfirmed':'')+'" data-id="'+o.id+'"><div class="hd"><div><div class="who">'+esc(o.customer_name)+'</div><a class="ph" href="tel:'+esc(o.customer_phone)+'">'+esc(o.customer_phone)+'</a></div><div class="tm">'+t+'<br>#'+o.id+(unconf?'<div class="tap">'+T("tap")+'</div>':'')+'</div></div>'+
@@ -210,7 +213,7 @@ async function showApp(){const {data:links}=await sb.from("restaurant_owners").s
  if(!links||!links.length){$("#lerr").textContent=T("noAccess");await sb.auth.signOut();$("#login").hidden=false;return}
  rid=links[0].restaurant_id;$("#login").hidden=true;$("#app").hidden=false;await fetchOrders();startLive();
  setInterval(fetchOrders,30000)}
-document.addEventListener("visibilitychange",async()=>{if(!document.hidden){if(rid)fetchOrders();if(ctx&&ctx.state!=="running"){try{await ctx.resume()}catch(e){}}updateBanner();if(audioRunning())keepAwake()}});
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden){if(rid)fetchOrders();if(SOUND_ENABLED&&ctx&&ctx.state!=="running"){try{await ctx.resume()}catch(e){}}if(SOUND_ENABLED)updateBanner();if(audioRunning())keepAwake()}});
 $("#lbtn").onclick=async()=>{$("#lerr").textContent="";$("#lbtn").disabled=true;const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});$("#lbtn").disabled=false;if(error){$("#lerr").textContent=T("bad");return}showApp()};
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lbtn").click()});
 
@@ -245,6 +248,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1820";</script>
-<script src="../version.js?v=20261214-1820"></script>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1900";</script>
+<script src="../version.js?v=20261214-1900"></script>
 </body></html>
