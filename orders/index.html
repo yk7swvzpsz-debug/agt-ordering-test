@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0A0A0B"><meta name="robots" content="noindex"><title>Orders · El Antojito Grill</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Pirata+One&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="agt.css?v=20261214-1900"></head><body>
+<link rel="stylesheet" href="agt.css?v=20261215-0852"></head><body>
 <style>
 .ord{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
 .ord.unconfirmed{border-color:rgba(143,211,255,.55);animation:breathe 2.8s ease-in-out infinite;cursor:pointer;will-change:background-color,box-shadow,transform}
@@ -36,6 +36,12 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
 .live i{width:9px;height:9px;border-radius:50%;background:#666;display:inline-block}
 .live.ok i{background:#3ddc84;box-shadow:0 0 8px #3ddc84}
+.live.bad{color:#ff8a80;font-weight:700}.live.bad i{background:#ff4d4f;box-shadow:0 0 8px #ff4d4f}
+.conn-banner{position:fixed;left:0;right:0;top:0;z-index:90;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;background:#d93025;color:#fff;text-align:center;box-shadow:0 6px 22px rgba(0,0,0,.5);animation:bannerIn .25s ease-out}
+.conn-banner[hidden]{display:none}
+.conn-banner b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.conn-banner small{display:block;font-size:14px;font-weight:600;opacity:.92;margin-top:2px}
+body.conn-lost .wrap{padding-top:74px}
 .wrap{max-width:860px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
 
@@ -91,6 +97,7 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
 </style>
 <div id="confirmDlg" role="dialog" aria-modal="true" aria-labelledby="cdlgText"><div class="cdlg"><h3 id="cdlgText"></h3><div class="acts"><button class="btn ghost" id="cdlgCancel"></button><button class="btn" id="cdlgYes"></button></div></div></div>
 <div id="soundBanner" class="sound-banner" role="status" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><span data-t="soundBanner"></span></div>
+<div id="connBanner" class="conn-banner" role="alert" hidden><b data-t="connLost"></b><small data-t="reconnecting"></small></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="wrap" style="padding-bottom:60px">
   <div class="top"><span class="pill"><span class="dot"></span><span data-t="test"></span></span>
@@ -125,20 +132,38 @@ summary{font-size:18px;font-weight:700;color:var(--muted);padding:10px 0;cursor:
   <div class="ph-body"><div class="ph-list" id="pastList"></div><button class="glass ph-more" id="pastMore" hidden data-t="more"></button></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="../config.js?v=20261214-1900"></script><script src="../i18n.js?v=20261214-1900"></script>
+<script src="../config.js?v=20261215-0852"></script><script src="../i18n.js?v=20261215-0852"></script>
 <script>
-const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
-es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
+const S={en:{test:"Test mode, no real charges",signin:"Sign in",email:"Email",password:"Password",bad:"Wrong email or password",live:"Live orders",soundBanner:"Tap anywhere to turn on order sounds",connecting:"Connecting…",liveOk:"Live",offline:"Offline",connLost:"Connection lost",reconnecting:"Reconnecting…",total:"Total",doneH:"Done",none:"No new orders right now",done:"Mark done",undo:"Undo",signout:"Sign out",notes:"Notes",past:"Past orders",back:"Live orders",search:"Search by order #, name or phone",more:"Load earlier",noPast:"No orders found",today:"Today",yesterday:"Yesterday",stNew:"New",stConf:"Confirmed",stDone:"Done",orderWord:"orders",itemW:"item",itemsW:"items",tap:"Tap to confirm",doneToast:"Order #{n} done ✓",confirmDone:"Mark order #{n} as done?",cancel:"Cancel",yesDone:"Yes, done",noAccess:"This account isn't linked to a restaurant"},
+es:{test:"Modo de prueba, sin cobros reales",signin:"Iniciar sesión",email:"Correo",password:"Contraseña",bad:"Correo o contraseña incorrectos",live:"Pedidos en vivo",soundBanner:"Toca cualquier parte para activar el sonido de pedidos",connecting:"Conectando…",liveOk:"En vivo",offline:"Sin conexión",connLost:"Se perdió la conexión",reconnecting:"Reconectando…",total:"Total",doneH:"Listos",none:"No hay pedidos nuevos por ahora",done:"Marcar listo",undo:"Deshacer",signout:"Cerrar sesión",notes:"Notas",past:"Pedidos anteriores",back:"Pedidos en vivo",search:"Busca por número, nombre o teléfono",more:"Cargar anteriores",noPast:"No se encontraron pedidos",today:"Hoy",yesterday:"Ayer",stNew:"Nuevo",stConf:"Confirmado",stDone:"Listo",orderWord:"pedidos",itemW:"producto",itemsW:"productos",tap:"Toca para confirmar",doneToast:"Pedido #{n} listo ✓",confirmDone:"¿Marcar el pedido #{n} como listo?",cancel:"Cancelar",yesDone:"Sí, listo",noAccess:"Esta cuenta no está ligada a un restaurante"}};
 const C=window.AGT_CFG;const sb=supabase.createClient(C.url,C.key);
 let L=AGT_lang();let orders=[];let seen=new Set();let first=true;let rid=null;let ctx=null;let soundOn=false;let chan=null;let wake=null;
 const $=s=>document.querySelector(s);const money=c=>"$"+(c/100).toFixed(2);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function T(k){return S[L][k]}
-function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));setLive(liveState);document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));$("#pastQ").placeholder=T("search");render();if(pastOpen)renderPast()}
+function applyLang(){document.documentElement.lang=L;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T(e.dataset.t));paintLive();document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===L));$("#pastQ").placeholder=T("search");render();if(pastOpen)renderPast()}
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;localStorage.setItem("agt_lang",L);applyLang()});
 // Sound feature flag: set to true to bring back chimes, repeat chime, audio unlock and the sound banner.
 const SOUND_ENABLED=false;
-let liveState=false;function setLive(ok){liveState=ok;$("#live").classList.toggle("ok",ok);$("#live span").textContent=ok?T("liveOk"):T("connecting")}
+// ---- Connection health: realtime channel + 30s refresh + browser online state ----
+let rtOk=false,rtBadSince=Date.now(),lastOkAt=Date.now(),fetchBad=false,connected=true,everLive=false,fetching=false,lastTry=0,graceUntil=0,lastRebuild=0;
+const STALE_MS=65000;
+function paintLive(){const el=$("#live");const state=!everLive?"connecting":(connected?"ok":"bad");el.classList.toggle("ok",state==="ok");el.classList.toggle("bad",state==="bad");$("#live span").textContent=state==="ok"?T("liveOk"):state==="bad"?T("offline"):T("connecting")}
+function setLive(ok){rtOk=ok;if(!ok)rtBadSince=Date.now();evalConn()}
+function evalConn(){
+ if(!$("#app")||$("#app").hidden||document.hidden)return;
+ const now=Date.now();
+ const stale=now>graceUntil&&now-lastOkAt>STALE_MS;
+ const rtLost=!rtOk&&now-rtBadSince>3000;
+ const ok=navigator.onLine!==false&&!rtLost&&!fetchBad&&!stale;
+ if(ok&&!everLive&&rtOk&&!fetchBad)everLive=true;
+ if(!ok&&!connected||ok&&connected){paintLive();return}
+ connected=ok;
+ if(ok){everLive=true;$("#connBanner").hidden=true;document.body.classList.remove("conn-lost");fetchOrders()}
+ else{$("#connBanner").hidden=false;document.body.classList.add("conn-lost")}
+ paintLive();
+}
+let liveState=false;
 function chime(){if(!SOUND_ENABLED||!audioRunning())return;const t0=ctx.currentTime;[0,0.18,0.36,0.9,1.08,1.26].forEach((d,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=[880,1175,1568][i%3];g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.5,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(ctx.destination);o.start(t0+d);o.stop(t0+d+0.18)})}
 async function keepAwake(){try{if("wakeLock" in navigator)wake=await navigator.wakeLock.request("screen")}catch(e){}}
 let audioUnlocked=false,bannerTimer=null;
@@ -173,9 +198,18 @@ let freshIds=new Set();
 function render(){const nw=orders.filter(o=>o.status!=="done"),dn=orders.filter(o=>o.status==="done");
  $("#newList").innerHTML=nw.length?nw.map(o=>card(o)).join(""):'<p class="sub" style="font-size:18px">'+T("none")+'</p>';
  $("#doneList").innerHTML=dn.map(o=>card(o,false)).join("");$("#doneCnt").textContent=dn.length}
-async function fetchOrders(){const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100);if(error)return;
- let gotNew=false;for(const o of data){if(!seen.has(o.id)){seen.add(o.id);if(!first&&o.status==="new"){gotNew=true}}}
- first=false;orders=data;render();if(gotNew)alertNew()}
+async function fetchOrders(){
+ if(fetching)return;fetching=true;lastTry=Date.now();
+ const ctrl=new AbortController();const to=setTimeout(()=>ctrl.abort(),10000);
+ try{
+  const {data,error}=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100).abortSignal(ctrl.signal);
+  if(error||!data)throw error||new Error("no data");
+  fetchBad=false;lastOkAt=Date.now();
+  let gotNew=false;for(const o of data){if(!seen.has(o.id)){seen.add(o.id);if(!first&&o.status==="new"){gotNew=true}}}
+  first=false;orders=data;render();if(gotNew)alertNew();
+ }catch(e){fetchBad=true}
+ finally{clearTimeout(to);fetching=false;evalConn()}
+}
 function upsert(o){const i=orders.findIndex(x=>x.id===o.id);if(i>=0)orders[i]=o;else orders.unshift(o);orders.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));render()}
 async function setStatus(id,status,btn){if(btn)btn.disabled=true;const {data,error}=await sb.from("orders").update({status}).eq("id",id).select().single();
  if(!error&&data){upsert(data);if(status==="done")toast(T("doneToast").replace("{n}",id))}else if(btn)btn.disabled=false}
@@ -205,15 +239,25 @@ document.addEventListener("click",async e=>{
  const id=+c.dataset.id;const {data,error}=await sb.from("orders").update({confirmed_at:new Date().toISOString()}).eq("id",id).is("confirmed_at",null).select();
  if(!error){const cur=orders.find(x=>x.id===id);if(cur){cur.confirmed_at=(data&&data[0]&&data[0].confirmed_at)||new Date().toISOString();render()}}});
 let toastT=null;function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2000)}
-async function startLive(){if(chan)await sb.removeChannel(chan);
+async function startLive(){lastRebuild=Date.now();if(chan)await sb.removeChannel(chan);
  chan=sb.channel("orders-live").on("postgres_changes",{event:"INSERT",schema:"public",table:"orders",filter:"restaurant_id=eq."+rid},p=>{const o=p.new;if(seen.has(o.id))return;seen.add(o.id);upsert(o);alertNew()})
  .on("postgres_changes",{event:"UPDATE",schema:"public",table:"orders",filter:"restaurant_id=eq."+rid},p=>upsert(p.new))
- .subscribe(s=>setLive(s==="SUBSCRIBED"))}
+ .subscribe(s=>{if(s==="SUBSCRIBED"&&!rtOk)fetchOrders();setLive(s==="SUBSCRIBED")})}
+let connTimer=null;
 async function showApp(){const {data:links}=await sb.from("restaurant_owners").select("restaurant_id");
  if(!links||!links.length){$("#lerr").textContent=T("noAccess");await sb.auth.signOut();$("#login").hidden=false;return}
- rid=links[0].restaurant_id;$("#login").hidden=true;$("#app").hidden=false;await fetchOrders();startLive();
- setInterval(fetchOrders,30000)}
-document.addEventListener("visibilitychange",async()=>{if(!document.hidden){if(rid)fetchOrders();if(SOUND_ENABLED&&ctx&&ctx.state!=="running"){try{await ctx.resume()}catch(e){}}if(SOUND_ENABLED)updateBanner();if(audioRunning())keepAwake()}});
+ rid=links[0].restaurant_id;$("#login").hidden=true;$("#app").hidden=false;lastOkAt=Date.now();rtBadSince=Date.now();await fetchOrders();startLive();
+ if(!connTimer)connTimer=setInterval(()=>{
+  if(document.hidden)return;const now=Date.now();
+  evalConn();
+  // refresh every 30s while connected, every 5s while trying to reconnect
+  if(!fetching&&now-lastTry>=(connected?30000:5000))fetchOrders();
+  // if the realtime channel stays down, rebuild it
+  if(!rtOk&&navigator.onLine!==false&&now-rtBadSince>12000&&now-lastRebuild>15000)startLive();
+ },3000)}
+window.addEventListener("offline",evalConn);
+window.addEventListener("online",()=>{if(!rid)return;graceUntil=Date.now()+8000;fetchOrders();if(!rtOk)startLive()});
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden){graceUntil=Date.now()+8000;if(rid)fetchOrders();if(SOUND_ENABLED&&ctx&&ctx.state!=="running"){try{await ctx.resume()}catch(e){}}if(SOUND_ENABLED)updateBanner();if(audioRunning())keepAwake()}});
 $("#lbtn").onclick=async()=>{$("#lerr").textContent="";$("#lbtn").disabled=true;const {error}=await sb.auth.signInWithPassword({email:$("#em").value.trim(),password:$("#pw").value});$("#lbtn").disabled=false;if(error){$("#lerr").textContent=T("bad");return}showApp()};
 $("#pw").addEventListener("keydown",e=>{if(e.key==="Enter")$("#lbtn").click()});
 
@@ -248,6 +292,6 @@ $("#pastList").addEventListener("click",e=>{if(e.target.closest("a"))return;cons
 $("#outBtn").onclick=async()=>{await sb.auth.signOut();location.reload()};
 applyLang();
 sb.auth.getSession().then(({data})=>{if(data.session)showApp();else $("#login").hidden=false});
-</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261214-1900";</script>
-<script src="../version.js?v=20261214-1900"></script>
+</script><script>window.AGT_UPDATE_BUSY=function(){return !!tapStart||!!pendingDone||orders.some(o=>o.status==="new"&&!o.confirmed_at)};</script><script>window.AGT_BUILD="20261215-0852";</script>
+<script src="../version.js?v=20261215-0852"></script>
 </body></html>

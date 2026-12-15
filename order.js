@@ -63,6 +63,43 @@
     }
     poll();
   }
+  // ---- ordering hours (same rules as the create-checkout function, which is what actually enforces them) ----
+  var hoursCfg=null,closedNow=null,DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  function toMin(t){var m=/^(\d{1,2}):(\d{2})$/.exec(String(t));return m?+m[1]*60+ +m[2]:NaN}
+  function fmtTime(min){var h=Math.floor(min/60)%24,m=min%60;return ((h%12)||12)+(m?":"+("0"+m).slice(-2):"")+" "+(h>=12?"PM":"AM")}
+  function hoursState(cfg){
+    if(!cfg||!cfg.ordering_hours||typeof cfg.ordering_hours!=="object")return {open:true};
+    var wd,mins;
+    try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:cfg.timezone||"America/Los_Angeles",weekday:"short",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).forEach(function(p){o[p.type]=p.value});
+      wd=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(o.weekday);mins=(+o.hour%24)*60+ +o.minute}catch(e){return {open:true}}
+    function wins(d){var a=cfg.ordering_hours[String(d)];return (Array.isArray(a)?a:[]).map(function(w){return [toMin(w[0]),toMin(w[1])]}).filter(function(w){return w[0]>=0&&w[1]>w[0]}).sort(function(a,b){return a[0]-b[0]})}
+    var cur=wins(wd).filter(function(w){return mins>=w[0]&&mins<w[1]})[0];
+    if(cur)return {open:true,closes:cur[1]};
+    for(var k=0;k<=7;k++){var d=(wd+k)%7;var nx=wins(d).filter(function(w){return k>0||w[0]>mins})[0];
+      if(nx)return {open:false,opens:(k===0?"at ":k===1?"tomorrow at ":"on "+DAYS[d]+" at ")+fmtTime(nx[0])}}
+    return {open:false};
+  }
+  function applyHours(){
+    var st=hoursState(hoursCfg),was=closedNow;closedNow=!st.open;
+    var note=$("#closedNote"),b=$("#oPay"),ob=$("#openNow");
+    if(!note){
+      var st0=document.createElement("style");
+      st0.textContent=".closed-note{margin:12px 0 0;padding:12px 16px;border:1px solid var(--accent);border-radius:14px;background:var(--card);color:var(--accent-ink);font-size:15px;font-weight:600;line-height:1.35}.closed-note small{display:block;margin-top:2px;font-size:13px;font-weight:500;color:var(--muted)}.closed-note[hidden]{display:none}";
+      document.head.appendChild(st0);
+      note=document.createElement("p");note.id="closedNote";note.className="closed-note";note.hidden=true;note.setAttribute("role","status");
+      var pill=document.querySelector(".test-pill");if(pill&&pill.parentNode)pill.parentNode.insertBefore(note,pill.nextSibling);
+    }
+    if(closedNow){
+      note.innerHTML="<span>"+(st.opens?"Ordering opens "+esc(st.opens):"Online ordering is closed")+"</span><small>We're closed right now. You can still look at the menu.</small>";note.hidden=false;
+      b.disabled=true;b.textContent="Closed";$("#oErr").textContent=st.opens?"Ordering opens "+st.opens:"Online ordering is closed right now";
+    }else{
+      note.hidden=true;
+      if(was===true){b.disabled=false;b.textContent="Checkout";$("#oErr").textContent=""}
+    }
+    if(ob&&hoursCfg&&hoursCfg.ordering_hours){var tx=ob.querySelector("span");var lc=function(t){return t.replace(/ (AM|PM)$/,function(m){return m.toLowerCase()})};
+      ob.classList.toggle("closed",closedNow);
+      if(tx)tx.textContent=closedNow?(st.opens?"Closed · opens "+lc(st.opens.replace(/^on /,"").replace(/^at /,"").replace(" at "," ")):"Closed"):(st.closes?"Open now · until "+lc(fmtTime(st.closes)):"Open now")}
+  }
   function renderBar(){
     var n=count();$("#cartbar").classList.toggle("show",n>0);document.body.classList.toggle("has-cart",n>0);
     $("#cbCnt").textContent=n;$("#cbTot").textContent=money(total());
@@ -113,18 +150,19 @@
     if(t.dataset.rm||l.qty<1)cart=cart.filter(function(x){return x!==l});
     save();renderCart();renderBar();
   });
-  $("#cbView").onclick=function(){$("#oErr").textContent="";renderCart();openSheet("#csheet")};
+  $("#cbView").onclick=function(){$("#oErr").textContent="";if(closedNow)applyHours();renderCart();openSheet("#csheet")};
   ["oName","oPhone"].forEach(function(i){var v=localStorage.getItem("ea_"+i);if(v)$("#"+i).value=v});
   $("#oPay").onclick=function(){
+    if(closedNow)return;
     var name=$("#oName").value.trim(),phone=$("#oPhone").value.trim();
     if(!name||phone.replace(/\D/g,"").length<7){$("#oErr").textContent="Add your name and phone for pickup";return}
     localStorage.setItem("ea_oName",name);localStorage.setItem("ea_oPhone",phone);
     var b=$("#oPay");b.disabled=true;b.textContent="One moment…";$("#oErr").textContent="";
     fetch(C.url+"/functions/v1/create-checkout",{method:"POST",headers:{"Content-Type":"application/json",apikey:C.key},body:JSON.stringify({restaurant:C.restaurant,lang:"en",name:name,phone:phone,items:cart.map(function(l){return {id:l.id,qty:l.qty,options:l.options,note:l.note}})})})
-    .then(function(r){return r.json().then(function(d){if(!r.ok||!d.url)throw new Error(d.error||"");location.href=d.url})})
-    .catch(function(e){$("#oErr").textContent=e.message&&e.message.length<80?e.message:"Couldn't start checkout. Try again";b.disabled=false;b.textContent="Checkout"});
+    .then(function(r){return r.json().then(function(d){if(d&&d.closed){var er=new Error(d.error||"We're closed right now");er.closed=true;throw er}if(!r.ok||!d.url)throw new Error(d.error||"");location.href=d.url})})
+    .catch(function(e){$("#oErr").textContent=e.message&&e.message.length<100?e.message:"Couldn't start checkout. Try again";b.disabled=false;b.textContent="Checkout";if(e.closed){closedNow=null;applyHours();if(closedNow){$("#oErr").textContent=e.message}}});
   };
-  window.addEventListener("pageshow",function(){var b=$("#oPay");b.disabled=false;b.textContent="Checkout"});
+  window.addEventListener("pageshow",function(){var b=$("#oPay");b.disabled=false;b.textContent="Checkout";if(hoursCfg)applyHours()});
   // rows open the item sheet instead of the photo pop-up
   document.addEventListener("click",function(e){
     var li=e.target.closest(".full-sec .items li.orderable");if(!li)return;
@@ -135,7 +173,8 @@
     e.preventDefault();e.stopPropagation();openItem(li.dataset.itemId);
   },true);
   var h={apikey:C.key};
-  fetch(C.url+"/rest/v1/restaurants?select=id&slug=eq."+C.restaurant,{headers:h}).then(function(r){return r.json()}).then(function(r){
+  fetch(C.url+"/rest/v1/restaurants?select=id,timezone,ordering_hours&slug=eq."+C.restaurant,{headers:h}).then(function(r){return r.json()}).then(function(r){
+    hoursCfg=r[0];applyHours();setInterval(applyHours,30000);
     return fetch(C.url+"/rest/v1/menu_items?select=id,category,name,description,price_cents,modifiers&restaurant_id=eq."+r[0].id+"&order=sort_order",{headers:h}).then(function(r){return r.json()});
   }).then(function(items){
     menu=items;var byKey={};items.forEach(function(m){byId[m.id]=m;byKey[(m.category||"").toLowerCase()+"|"+m.name.trim().toLowerCase()]=m});
